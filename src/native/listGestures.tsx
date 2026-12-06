@@ -38,7 +38,8 @@ export function selectSwipe(t: T, name: string, onAction: () => void): SwipeActi
 
 /**
  * Selection mode for one list: a hold (or the Select swipe) ticks the row and
- * starts it; Done, Android's back and a swipe in from the left edge leave it.
+ * starts it; Done, Android's back, a swipe in from the left edge and unticking
+ * the last one leave it.
  * `enabled` false (a conversion running, say) leaves it too.
  */
 export function useListSelect(ids: readonly string[], enabled: boolean) {
@@ -56,8 +57,10 @@ export function useListSelect(ids: readonly string[], enabled: boolean) {
   }, [])
   useLeaveSelection(selecting, leave, { enabled: PHONE })
   const holdStart = useHold(start)
+  // Unticking the last one ticked leaves it too, the bar with it (James,
+  // 2026-12-06: "when the 0 is selected", suite-wide; SDK useHoldSelect 0.267.0).
   useEffect(() => {
-    if (selecting && (!enabled || ids.length === 0)) leave()
-  }, [selecting, enabled, ids.length, leave])
+    if (selecting && (!enabled || ids.length === 0 || sel.count === 0)) leave()
+  }, [selecting, enabled, ids.length, sel.count, leave])
   return { selecting, sel, start, leave, holdStart }
 }
