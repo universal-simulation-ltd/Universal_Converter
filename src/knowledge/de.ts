@@ -10,9 +10,9 @@ const articles: Article[] = [
 
 ## Die Endung ist nur ein Etikett
 
-Die Buchstaben nach dem Punkt im Dateinamen, etwa .jpg oder .mp3, heißen Dateiendung. Ihr Gerät errät daran, welches Programm die Datei öffnen soll. Die Endung ist aber nur ein Etikett auf der Außenseite. Das tatsächliche Format ergibt sich daraus, wie der Inhalt aufgebaut ist.
+Die Buchstaben nach dem Punkt im Dateinamen, etwa .jpg oder .mp3, heißen Dateiendung. Dein Gerät errät daran, welches Programm die Datei öffnen soll. Die Endung ist aber nur ein Etikett auf der Außenseite. Das tatsächliche Format ergibt sich daraus, wie der Inhalt aufgebaut ist.
 
-Deshalb wird eine Datei durch Umbenennen nicht umgewandelt. Benennen Sie foto.png in foto.jpg um, haben Sie immer noch eine PNG-Datei, nur mit irreführendem Namen. Manche Programme öffnen sie trotzdem, weil sie den Inhalt prüfen, andere verweigern sie. Umwandeln heißt, die Datei wirklich zu lesen und die Informationen in einem anderen Aufbau neu zu schreiben.
+Deshalb wird eine Datei durch Umbenennen nicht umgewandelt. Benennst du foto.png in foto.jpg um, hast du immer noch eine PNG-Datei, nur mit irreführendem Namen. Manche Programme öffnen sie trotzdem, weil sie den Inhalt prüfen, andere verweigern sie. Umwandeln heißt, die Datei wirklich zu lesen und die Informationen in einem anderen Aufbau neu zu schreiben.
 
 ## Container und ihr Inhalt
 
@@ -22,7 +22,7 @@ Zwei Dateien können also beide auf .mp4 enden und unterschiedliche Codecs entha
 
 ## Warum es so viele Formate gibt
 
-Formate sind für unterschiedliche Aufgaben gemacht. Manche bewahren jedes Detail, andere tauschen Details gegen eine kleinere Datei, manche unterstützen Transparenz oder Animation, und manche hat ein bestimmtes Gerät oder Programm einfach so gewählt. Ein Konverter bringt Ihre Inhalte aus dem Format, in dem sie vorliegen, in das Format, das Sie brauchen.`,
+Formate sind für unterschiedliche Aufgaben gemacht. Manche bewahren jedes Detail, andere tauschen Details gegen eine kleinere Datei, manche unterstützen Transparenz oder Animation, und manche hat ein bestimmtes Gerät oder Programm einfach so gewählt. Ein Konverter bringt deine Inhalte aus dem Format, in dem sie vorliegen, in das Format, das du brauchst.`,
   },
   {
     id: 'why-conversions-lose-things',
@@ -33,9 +33,9 @@ Formate sind für unterschiedliche Aufgaben gemacht. Manche bewahren jedes Detai
 
 ## Verlustbehaftete Formate verwerfen Details
 
-Formate wie JPEG, WebP, MP3, AAC und H.264-Video machen Dateien kleiner, indem sie Details verwerfen, die Ihnen kaum auffallen. Jedes Mal, wenn eine Datei in einem dieser Formate geschrieben wird, geht etwas mehr verloren. Eine Umwandlung zwischen zwei verlustbehafteten Formaten oder erneutes Speichern im selben Format kostet jedes Mal etwas Qualität.
+Formate wie JPEG, WebP, MP3, AAC und H.264-Video machen Dateien kleiner, indem sie Details verwerfen, die dir kaum auffallen. Jedes Mal, wenn eine Datei in einem dieser Formate geschrieben wird, geht etwas mehr verloren. Eine Umwandlung zwischen zwei verlustbehafteten Formaten oder erneutes Speichern im selben Format kostet jedes Mal etwas Qualität.
 
-Rückgängig machen lässt sich das nicht. Wandeln Sie eine MP3 in ein verlustfreies Format wie WAV oder FLAC um, erhalten Sie eine viel größere Datei, aber was die MP3 bereits verworfen hat, kommt nicht zurück. Es wird nur bewahrt, was noch da ist.
+Rückgängig machen lässt sich das nicht. Wandelst du eine MP3 in ein verlustfreies Format wie WAV oder FLAC um, erhältst du eine viel größere Datei, aber was die MP3 bereits verworfen hat, kommt nicht zurück. Es wird nur bewahrt, was noch da ist.
 
 ## Fehlende Funktionen
 
@@ -47,7 +47,7 @@ Manchmal hat das Zielformat schlicht keinen Platz für etwas, das das Original h
 - **Ton.** Ein GIF hat keine Tonspur, ein in ein GIF umgewandeltes Video ist also stumm.
 - **Layout.** Ein in PDF umgewandeltes Dokument wird aus seinem Inhalt neu gesetzt. Schriften, Spalten, Kopf- und Fußzeilen, Textfelder und frei platzierte Formen werden nicht übernommen.
 
-Universal Converter weist Sie in der Zeile der Datei oder im Bedienfeld auf solche Verluste hin, statt Sie sie später selbst entdecken zu lassen.
+Universal Converter weist dich in der Zeile der Datei oder im Bedienfeld auf solche Verluste hin, statt dich sie später selbst entdecken zu lassen.
 
 ## Umwandlungen, die nicht möglich sind
 
@@ -58,26 +58,26 @@ Manche Dateien lassen sich hier gar nicht umwandeln, meist weil ihr Lesen ein ga
     group: 'So funktioniert es',
     title: 'Was Universal Converter umwandeln kann',
     summary: 'Die Registerkarten, die Formate, die sie annehmen, und was sie erzeugen.',
-    body: `Universal Converter hat fünf Registerkarten. **Alles** nimmt alles an und sortiert jede Datei für Sie auf die passende Registerkarte. Die anderen vier kümmern sich jeweils um eine Dateiart.
+    body: `Universal Converter hat fünf Registerkarten. **Alles** nimmt alles an und sortiert jede Datei für dich auf die passende Registerkarte. Die anderen vier kümmern sich jeweils um eine Dateiart.
 
 ## Audio
 
 - **Eingabe:** WAV, MP3, M4A und AAC, FLAC, OGG, Opus, AIFF und WebM-Audio.
-- **Ausgabe:** MP3, M4A, Opus, FLAC, WAV und AIFF. M4A und Opus hängen davon ab, ob Ihr Browser sie unterstützt.
-- Sie können kürzen, die Abtastrate ändern, auf Mono umstellen und die Lautstärke angleichen. Angaben wie Titel und Interpret lassen sich in MP3- und Opus-Dateien übernehmen.
-- Ziehen Sie ein Video hierher, um nur seinen Ton zu erhalten.
+- **Ausgabe:** MP3, M4A, Opus, FLAC, WAV und AIFF. M4A und Opus hängen davon ab, ob dein Browser sie unterstützt.
+- Du kannst kürzen, die Abtastrate ändern, auf Mono umstellen und die Lautstärke angleichen. Angaben wie Titel und Interpret lassen sich in MP3- und Opus-Dateien übernehmen.
+- Zieh ein Video hierher, um nur seinen Ton zu erhalten.
 
 ## Bilder
 
 - **Eingabe:** PNG, JPEG, HEIC und HEIF vom iPhone, WebP, GIF, BMP, AVIF und SVG.
-- **Ausgabe:** WebP, JPEG, PNG, AVIF, sofern Ihr Browser es schreiben kann, und GIF.
-- Sie können die Größe ändern und die Qualität einstellen. Jede Zeile zeigt vor der Umwandlung eine Schätzung der neuen Größe. Ein animiertes GIF bleibt bei der Umwandlung in GIF animiert.
+- **Ausgabe:** WebP, JPEG, PNG, AVIF, sofern dein Browser es schreiben kann, und GIF.
+- Du kannst die Größe ändern und die Qualität einstellen. Jede Zeile zeigt vor der Umwandlung eine Schätzung der neuen Größe. Ein animiertes GIF bleibt bei der Umwandlung in GIF animiert.
 
 ## Video
 
 - **Eingabe:** MP4, M4V und MOV.
 - **Ausgabe:** MP4 mit H.264-Video und AAC-Ton oder ein animiertes GIF.
-- Sie können kürzen, die Größe ändern und die Qualität einstellen. Ein Schnitt beginnt am nächstgelegenen Schlüsselbild, einem vollständigen Bild, von dem die umliegenden Einzelbilder abhängen; er kann also etwas vor der gewählten Stelle anfangen.
+- Du kannst kürzen, die Größe ändern und die Qualität einstellen. Ein Schnitt beginnt am nächstgelegenen Schlüsselbild, einem vollständigen Bild, von dem die umliegenden Einzelbilder abhängen; er kann also etwas vor der gewählten Stelle anfangen.
 - Die MP4-Ausgabe braucht einen Browser mit eingebautem H.264-Video-Encoder, etwa Chrome, Edge oder Safari ab 16.4.
 
 ## Dateien
@@ -110,7 +110,7 @@ Aus einem Word-Dokument (DOCX) übernimmt der Konverter:
 - fetten, kursiven und unterstrichenen Text
 - Links
 - im Text platzierte Bilder
-- Seitenumbrüche, die Sie selbst eingefügt haben
+- Seitenumbrüche, die du selbst eingefügt hast
 
 OpenDocument- (ODT) und RTF-Dateien werden ähnlich übernommen.
 
@@ -122,37 +122,37 @@ OpenDocument- (ODT) und RTF-Dateien werden ähnlich übernommen.
 
 ## Buchstaben anderer Alphabete
 
-PDFs werden mit Standardschriften geschrieben, die jeder PDF-Reader bereits kennt. Sie decken lateinische Alphabete ab. Für Griechisch, Kyrillisch und Hebräisch lädt die App beim ersten Dokument, das es braucht, eine zusätzliche Schrift herunter und behält sie für das nächste Mal. Chinesisch, Japanisch, Koreanisch und Arabisch können noch nicht geschrieben werden. Hebräisch wird von rechts nach links gesetzt, und hebräische Absätze werden rechtsbündig ausgerichtet. Zeichen, die nicht geschrieben werden konnten, werden in der Zeile aufgeführt, damit Sie genau wissen, was fehlt.
+PDFs werden mit Standardschriften geschrieben, die jeder PDF-Reader bereits kennt. Sie decken lateinische Alphabete ab. Für Griechisch, Kyrillisch und Hebräisch lädt die App beim ersten Dokument, das es braucht, eine zusätzliche Schrift herunter und behält sie für das nächste Mal. Chinesisch, Japanisch, Koreanisch und Arabisch können noch nicht geschrieben werden. Hebräisch wird von rechts nach links gesetzt, und hebräische Absätze werden rechtsbündig ausgerichtet. Zeichen, die nicht geschrieben werden konnten, werden in der Zeile aufgeführt, damit du genau weißt, was fehlt.
 
 ## Einige Tipps
 
-- Speichern Sie eine Tabelle zuerst als CSV und wandeln Sie diese um.
-- Exportieren Sie eine Präsentation aus dem Programm, mit dem sie erstellt wurde, als PDF.
-- Zum Bearbeiten, Aufteilen oder Unterschreiben eines PDFs verwenden Sie Universal PDF. Diese App schreibt PDFs, liest sie aber nicht.
-- Legen Sie mehrere Dokumente in die Warteschlange und nutzen Sie **Zu einem PDF zusammenfügen**, um sie zu einer Datei zusammenzufügen.`,
+- Speichere eine Tabelle zuerst als CSV und wandle diese um.
+- Exportiere eine Präsentation aus dem Programm, mit dem sie erstellt wurde, als PDF.
+- Zum Bearbeiten, Aufteilen oder Unterschreiben eines PDFs verwende Universal PDF. Diese App schreibt PDFs, liest sie aber nicht.
+- Leg mehrere Dokumente in die Warteschlange und nutze **Zu einem PDF zusammenfügen**, um sie zu einer Datei zusammenzufügen.`,
   },
   {
     id: 'converting-folders',
     group: 'So funktioniert es',
     title: 'Ganze Ordner umwandeln',
     summary: 'Einen Ordner hineinziehen und ihn als ein ZIP mit gleicher Struktur zurückbekommen.',
-    body: `Sie können Universal Converter einen ganzen Ordner geben, statt die Dateien einzeln auszuwählen. Alles, was sich umwandeln lässt, wird umgewandelt, und die Ergebnisse kommen in derselben Ordnerstruktur zurück, mit der Sie begonnen haben.
+    body: `Du kannst Universal Converter einen ganzen Ordner geben, statt die Dateien einzeln auszuwählen. Alles, was sich umwandeln lässt, wird umgewandelt, und die Ergebnisse kommen in derselben Ordnerstruktur zurück, mit der du begonnen hast.
 
 ## Einen Ordner hinzufügen
 
-1. Ziehen Sie den Ordner auf den Kreis. Am Computer können Sie auch **oder einen Ordner wählen** unter dem Kreis verwenden. Auf Telefonen lassen sich nur einzelne Dateien auswählen, dort erscheint diese Option daher nicht.
+1. Zieh den Ordner auf den Kreis. Am Computer kannst du auch **oder einen Ordner wählen** unter dem Kreis verwenden. Auf Telefonen lassen sich nur einzelne Dateien auswählen, dort erscheint diese Option daher nicht.
 2. Die App durchsucht den Ordner mit allen Unterordnern und sortiert jede Datei auf die passende Registerkarte: Bilder, Audio, Video oder Dokumente.
-3. Wählen Sie auf jeder Registerkarte Ihre Einstellungen und wandeln Sie wie gewohnt um.
+3. Wähle auf jeder Registerkarte deine Einstellungen und wandle wie gewohnt um.
 
 ## Was mit Dateien passiert, die nicht umgewandelt werden können
 
-Ein Ordner wird als „wandle um, was hier drin geht“ verstanden. Dateien, die kein Bild, kein Ton, kein Video und kein von der App lesbares Dokument sind, werden übersprungen. Sie sehen, wie viele übersprungen wurden, statt einer langen Namensliste. Sie fehlen einfach im Ergebnis; den Originalen geschieht nichts.
+Ein Ordner wird als „wandle um, was hier drin geht“ verstanden. Dateien, die kein Bild, kein Ton, kein Video und kein von der App lesbares Dokument sind, werden übersprungen. Du siehst, wie viele übersprungen wurden, statt einer langen Namensliste. Sie fehlen einfach im Ergebnis; den Originalen geschieht nichts.
 
 ## Die Ergebnisse erhalten
 
-Wenn Sie mehrere umgewandelte Dateien zusammen herunterladen, kommen sie als eine ZIP-Datei:
+Wenn du mehrere umgewandelte Dateien zusammen herunterlädst, kommen sie als eine ZIP-Datei:
 
-- Jede umgewandelte Datei liegt an derselben Stelle im Ordnerbaum wie das Original. Aus Urlaub/Tag 1/IMG_0001.heic wird zum Beispiel Urlaub/Tag 1/IMG_0001.jpg, wenn Sie in JPEG umgewandelt haben.
+- Jede umgewandelte Datei liegt an derselben Stelle im Ordnerbaum wie das Original. Aus Urlaub/Tag 1/IMG_0001.heic wird zum Beispiel Urlaub/Tag 1/IMG_0001.jpg, wenn du in JPEG umgewandelt hast.
 - Stammt alles aus einem einzigen Ordner, trägt das ZIP dessen Namen.
 - Würden zwei Dateien denselben Namen bekommen, etwa foto.png und foto.heic, die beide zu foto.jpg werden, wird die zweite nummeriert, zum Beispiel foto (2).jpg, damit keine die andere überschreibt.
 - Enthielt ein Ordner mehrere Dateiarten, verteilen sich die Ergebnisse auf mehrere Registerkarten. Eine Schaltfläche lädt dann alles von allen Registerkarten als ein ZIP herunter.
@@ -162,29 +162,29 @@ Das ZIP bündelt die Dateien nur. Es komprimiert sie nicht weiter, da die meiste
   {
     id: 'your-files-stay-on-your-device',
     group: 'Datenschutz und Sicherheit',
-    title: 'Ihre Dateien bleiben auf Ihrem Gerät',
+    title: 'Deine Dateien bleiben auf deinem Gerät',
     summary: 'Was an einen Server geht und was nie.',
-    body: `Universal Converter erledigt alle Umwandlungen auf Ihrem eigenen Gerät. Ihre Dateien werden zum Umwandeln nie hochgeladen.
+    body: `Universal Converter erledigt alle Umwandlungen auf deinem eigenen Gerät. Deine Dateien werden zum Umwandeln nie hochgeladen.
 
 ## Wo die Arbeit stattfindet
 
-Wenn Sie eine Datei hinzufügen, liest die App auf Ihrem Gerät sie und schreibt die neue Fassung. Bilder werden mit den Bildwerkzeugen Ihres Browsers umgewandelt. Video nutzt den eingebauten Video-Decoder und -Encoder Ihres Browsers. Ton wird von Ihrem Browser decodiert und von Encodern geschrieben, die in der App laufen. Dokumente liest und setzt die App selbst. Das Öffnen einer HTML-Datei hier führt keines der darin enthaltenen Skripte aus.
+Wenn du eine Datei hinzufügst, liest die App sie auf deinem Gerät und schreibt die neue Fassung. Bilder werden mit den Bildwerkzeugen deines Browsers umgewandelt. Video nutzt den eingebauten Video-Decoder und -Encoder deines Browsers. Ton wird von deinem Browser decodiert und von Encodern geschrieben, die in der App laufen. Dokumente liest und setzt die App selbst. Das Öffnen einer HTML-Datei hier führt keines der darin enthaltenen Skripte aus.
 
-Die Ergebnisse werden direkt auf Ihrem Gerät gespeichert. Ihre Dateien liegen nur so lange im Arbeitsspeicher, wie die App geöffnet ist, werden von der App nicht gespeichert und sind nach dem Schließen weg. Da nichts hochgeladen wird, gibt es weder eine Größengrenze noch ein Tageskontingent, nur den Arbeitsspeicher Ihres Geräts.
+Die Ergebnisse werden direkt auf deinem Gerät gespeichert. Deine Dateien liegen nur so lange im Arbeitsspeicher, wie die App geöffnet ist, werden von der App nicht gespeichert und sind nach dem Schließen weg. Da nichts hochgeladen wird, gibt es weder eine Größengrenze noch ein Tageskontingent, nur den Arbeitsspeicher deines Geräts.
 
 ## Was die App herunterlädt
 
-Einige Teile der App sind groß und werden nur gelegentlich gebraucht. Sie werden deshalb beim ersten Bedarf von unserer eigenen Website geladen und für das nächste Mal behalten: der FLAC-Encoder, der Decoder für iPhone-HEIC-Fotos und die zusätzliche Schrift für griechische, kyrillische und hebräische Dokumente. Dabei wird nur Programmcode heruntergeladen. Nichts von Ihren Dateien wird dafür gesendet.
+Einige Teile der App sind groß und werden nur gelegentlich gebraucht. Sie werden deshalb beim ersten Bedarf von unserer eigenen Website geladen und für das nächste Mal behalten: der FLAC-Encoder, der Decoder für iPhone-HEIC-Fotos und die zusätzliche Schrift für griechische, kyrillische und hebräische Dokumente. Dabei wird nur Programmcode heruntergeladen. Nichts von deinen Dateien wird dafür gesendet.
 
 ## Was die App sendet
 
 - **Die Suche nach Updates** und das Abrufen der Liste der Neuerungen.
 
-Es gibt kein eigenes Konto, keine Nutzungszählung, keine Werbung und kein Tracking durch Dritte: Die App teilt uns nicht einmal mit, dass sie geöffnet wurde. Sind Sie bereits bei UNI·SIM angemeldet (auf dem Telefon über eine andere unserer Apps), erkennt die App das: Ihre suiteweiten Einstellungen wie Farbschema und Sprache kommen mit, und die Einstellungen aus „Diese App anpassen“ sowie der Name, mit dem Sie angesprochen werden möchten, werden in diesem Konto gespeichert. Die Telefon-App hat keine eigene Anmeldung; auf der Website bietet „Diese App anpassen“ eine dezente Anmeldung an. Ihre Dateien werden nie damit verknüpft.
+Es gibt kein eigenes Konto, keine Nutzungszählung, keine Werbung und kein Tracking durch Dritte: Die App teilt uns nicht einmal mit, dass sie geöffnet wurde. Bist du bereits bei UNI·SIM angemeldet (auf dem Telefon über eine andere unserer Apps), erkennt die App das: Deine suiteweiten Einstellungen wie Farbschema und Sprache kommen mit, und die Einstellungen aus „Diese App anpassen“ sowie der Name, mit dem du angesprochen werden möchtest, werden in diesem Konto gespeichert. Die Telefon-App hat keine eigene Anmeldung; auf der Website bietet „Diese App anpassen“ eine dezente Anmeldung an. Deine Dateien werden nie damit verknüpft.
 
-## Prüfen Sie es selbst
+## Prüfe es selbst
 
-Trennen Sie die Internetverbindung und wandeln Sie etwas um. Es funktioniert trotzdem, abgesehen von den oben genannten gelegentlichen Teilen, die Sie noch nie benutzt haben. Die App ist außerdem Open Source, sodass jeder genau nachlesen kann, was sie tut.`,
+Trenne die Internetverbindung und wandle etwas um. Es funktioniert trotzdem, abgesehen von den oben genannten gelegentlichen Teilen, die du noch nie benutzt hast. Die App ist außerdem Open Source, sodass jeder genau nachlesen kann, was sie tut.`,
   },
 ]
 
