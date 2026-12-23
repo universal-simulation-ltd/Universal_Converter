@@ -1,4 +1,5 @@
 import { DropAnywhere, DropRing, PrivacyNote, useFileDrop } from '@unisim/sdk'
+import { useT } from '../../i18n'
 import ChooseFolder from '../converter/ChooseFolder'
 import SkippedNote from '../converter/SkippedNote'
 import type { DropOutcome } from '../../stores/converterStore'
@@ -34,6 +35,7 @@ export default function LandingPage({
       all-rejected drop leaves the queue empty and never reaches AllStudio. */
   outcome: DropOutcome
 }) {
+  const t = useT()
   const { rejected } = outcome
   // `pageWide`: the ring is where to aim, not where you have to land. A file
   // dropped on the headline or in the margin is sorted just the same — and
@@ -41,7 +43,7 @@ export default function LandingPage({
   const drop = useFileDrop({
     onFiles,
     accept: ALL_ACCEPT,
-    label: 'Drop any file here, or click to browse',
+    label: t('drop.any_label'),
     pageWide: true,
     folders: true,
   })
@@ -65,7 +67,9 @@ export default function LandingPage({
             lay the whole column out wider than the phone. */}
         <div className="order-1 min-w-0 lg:order-2">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
-            Any file, <span className="text-orange-600 dark:text-orange-400">any format</span>.
+            {t.rich('landing.headline', {
+              b: <span className="text-orange-600 dark:text-orange-400">{t('landing.headline_b')}</span>,
+            })}
           </h1>
           {/* What it does and where, in the reader's words rather than ours —
               "finds the tab that can convert it" described the app's layout
@@ -73,8 +77,7 @@ export default function LandingPage({
               PrivacyNote's claim in short: on a laptop that note is under the
               card, below the fold. */}
           <p className="mt-3 max-w-md text-slate-600 dark:text-slate-300">
-            Turn pictures, audio, video and documents into the format you need, right here on your
-            device — no upload, no size limit. Drop a mix and each file is sorted for you.
+            {t('landing.lead')}
           </p>
 
           {/* The front door is where files come in, with nothing in frame yet:
@@ -115,12 +118,12 @@ export default function LandingPage({
                     <path d="M15.5 18 18 21l2.5-3" />
                   </svg>
                   <span className="text-[15px] font-bold text-slate-900 dark:text-slate-100">
-                    {drop.over ? 'Drop to sort' : 'Drop any file here'}
+                    {drop.over ? t('landing.drop_to_sort') : t('landing.drop_any')}
                   </span>
                   <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    Pictures · Audio · Video · Documents
+                    {t('landing.kinds')}
                   </span>
-                  <span className="mt-1 text-[11px] text-slate-400">or click to browse</span>
+                  <span className="mt-1 text-[11px] text-slate-400">{t('drop.browse')}</span>
                 </DropRing>
               </div>
               <input {...drop.inputProps} className="hidden" />
@@ -134,8 +137,10 @@ export default function LandingPage({
               // you go and work out which three, and the whole point of a mixed
               // drop is that you were not looking closely in the first place.
               <p className="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
-                <span className="font-semibold">Not converted:</span> {rejected.join(', ')} — not a
-                picture, a sound, a video or a document this can read.
+                {t.rich('drop.rejected', {
+                  b: <span className="font-semibold">{t('drop.rejected_b')}</span>,
+                  files: rejected.join(', '),
+                })}
               </p>
             )}
 
@@ -143,7 +148,7 @@ export default function LandingPage({
 
             <div className="mt-5 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
               <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
-              <span>what it takes</span>
+              <span>{t('landing.takes')}</span>
               <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
             </div>
 
@@ -156,8 +161,8 @@ export default function LandingPage({
               <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> MP3, M4A, Opus, FLAC</li>
               <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> MP4, M4V, MOV</li>
               <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> Word, ODT, RTF → PDF</li>
-              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> Trim, resize &amp; compress</li>
-              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> Mixed drops, one queue</li>
+              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> {t('landing.tick_edit')}</li>
+              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> {t('landing.tick_mixed')}</li>
             </ul>
 
             {/* This is the sorting column's old "What this will take" card,
@@ -171,39 +176,41 @@ export default function LandingPage({
             <details className="group mt-4">
               <summary className="flex cursor-pointer list-none select-none items-center gap-2 text-[12px] font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100">
                 <span className="text-slate-400 transition-transform group-open:rotate-90" aria-hidden="true">›</span>
-                Every format it reads — and the four it won't
+                {t('landing.every_format')}
               </summary>
               <ul className="mt-3 flex flex-col gap-2">
-                <Capability label="Images" body={`${list(IMAGE_INPUT_EXTS)} — convert between PNG, JPEG, WebP and AVIF, and resize.`} />
+                <Capability label={t('tabs.image')} body={t('landing.cap_image', { list: list(IMAGE_INPUT_EXTS) })} />
                 {/* ⚠️ MP4 is deliberately NOT listed here even though the audio
                     tab accepts it. `kindOf` sends an .mp4 to the VIDEO tab, so
                     listing it under Audio would promise a destination the sorter
                     does not use. Taking the sound out of a video is on the video
                     tab, under Other exports. */}
-                <Capability label="Audio" body={`${list(AUDIO_INPUT_EXTS, ['mp4'])} — convert to MP3, M4A, Opus, FLAC, WAV or AIFF.`} />
-                <Capability label="Video" body={`${list(VIDEO_INPUT_EXTS)} — trim, resize and compress to H.264 MP4, or turn into an animated GIF.`} />
-                <Capability label="Files" body={`${list(DOCUMENT_INPUT_EXTS, ['text', 'log', 'htm', 'markdown', 'tsv'])} — convert to a laid-out PDF, or to text, HTML, Markdown, CSV and JSON.`} />
+                <Capability label={t('tabs.audio')} body={t('landing.cap_audio', { list: list(AUDIO_INPUT_EXTS, ['mp4']) })} />
+                <Capability label={t('tabs.video')} body={t('landing.cap_video', { list: list(VIDEO_INPUT_EXTS) })} />
+                <Capability label={t('tabs.document')} body={t('landing.cap_document', { list: list(DOCUMENT_INPUT_EXTS, ['text', 'log', 'htm', 'markdown', 'tsv']) })} />
               </ul>
 
               {/* Named here rather than discovered on drop: these are the ones
                   everybody tries, and finding out after you have dragged a 2 GB
                   file across is the worst moment to be told. */}
               <p className="mt-3 rounded-lg bg-slate-50 px-2.5 py-2 text-[11px] leading-relaxed text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Not MKV or AVI.</span> Those
-                containers need a different engine than the one that runs in a browser tab, so they
-                are refused on drop rather than accepted and failed halfway through.
+                {t.rich('landing.not_mkv', {
+                  b: <span className="font-semibold text-slate-700 dark:text-slate-300">{t('landing.not_mkv_b')}</span>,
+                })}
               </p>
               <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-2 text-[11px] leading-relaxed text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Not XLSX or PPTX.</span> Save a
-                spreadsheet as CSV and it converts; export a slide deck to PDF from the app that
-                made it. And PDF is what the Files tab converts <em>to</em> — to edit or split one,
-                use{' '}
-                <a
-                  href="https://opensource.unisim.co.uk/pdf"
-                  className="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-2 hover:text-orange-800 dark:text-orange-400 dark:decoration-orange-700 dark:hover:text-orange-300"
-                >
-                  Universal PDF
-                </a>.
+                {t.rich('landing.not_xlsx', {
+                  b: <span className="font-semibold text-slate-700 dark:text-slate-300">{t('landing.not_xlsx_b')}</span>,
+                  to: <em>{t('landing.not_xlsx_to')}</em>,
+                  link: (
+                    <a
+                      href="https://opensource.unisim.co.uk/pdf"
+                      className="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-2 hover:text-orange-800 dark:text-orange-400 dark:decoration-orange-700 dark:hover:text-orange-300"
+                    >
+                      Universal PDF
+                    </a>
+                  ),
+                })}
               </p>
             </details>
           </div>
@@ -226,7 +233,8 @@ export default function LandingPage({
           is, and this says why, in the margin where the pointer actually is. */}
       <DropAnywhere
         show={drop.pageOver}
-        hint="Pictures, audio, video and documents — each finds its own tab"
+        title={t('drop.anywhere')}
+        hint={t('drop.any_hint')}
       />
     </div>
   )

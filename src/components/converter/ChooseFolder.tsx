@@ -1,4 +1,5 @@
 import type { FileDrop } from '@unisim/sdk'
+import { useT } from '../../i18n'
 
 /**
  * "Choose a folder" under a drop circle — the dialog's way in to what dragging
@@ -9,6 +10,7 @@ import type { FileDrop } from '@unisim/sdk'
  * pickers take files only — rather than a button that opens the wrong dialog.
  */
 export default function ChooseFolder({ drop }: { drop: FileDrop }) {
+  const t = useT()
   if (!drop.canOpenFolder) return null
   return (
     <button
@@ -16,7 +18,7 @@ export default function ChooseFolder({ drop }: { drop: FileDrop }) {
       onClick={drop.openFolder}
       className="rounded text-[11.5px] font-semibold text-orange-700 underline-offset-2 hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 dark:text-orange-400"
     >
-      or choose a folder
+      {t('drop.folder')}
     </button>
   )
 }

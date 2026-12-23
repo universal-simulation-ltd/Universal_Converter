@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { getT } from '../i18n/runtime.ts'
+import { explain } from '../lib/packageMessages'
 import { convertAudio } from '../lib/convert'
 import { convertDocument, DEFAULT_DOC_SETTINGS, type DocSettings } from '../lib/doc'
 import { saveBlob, saveBlobAs } from '../lib/download'
@@ -243,9 +245,8 @@ async function sampleAdded(items: QueueItem[]): Promise<void> {
           i.id === item.id
             ? {
                 ...i,
-                detail: frames
-                  ? `${sample.width} × ${sample.height} · ${frames} frames`
-                  : `${sample.width} × ${sample.height}`,
+                // The number of frames follows it on the row: see `FileQueue`.
+                detail: `${sample.width} × ${sample.height}`,
                 ...(frames ? { frames } : {}),
                 // Free — the sample decode already read these pixels. Not put
                 // in `detail`: "has transparency" is not a property anyone
@@ -554,7 +555,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
               status: 'done',
               progress: 1,
               result: { blob: result.blob, name: result.name },
-              notes: result.notices.map((n) => n.message),
+              notes: result.notices.map((n) => explain(n.message)),
             })
             continue
           }
@@ -573,7 +574,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
           patch(id, {
             status: 'failed',
             progress: 0,
-            error: err instanceof Error ? err.message : 'Conversion failed',
+            error: err instanceof Error ? explain(err.message) : getT()('msg.failed'),
           })
         }
       }

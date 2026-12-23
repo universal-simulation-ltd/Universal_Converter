@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Universal Converter";
+"NSCameraUsageDescription" = "Universal Converter usa la cámara solo si eliges hacer una foto para convertirla. La conversión se hace en tu dispositivo y no se sube nada.";
+"NSPhotoLibraryAddUsageDescription" = "Universal Converter guarda los archivos convertidos en tu fototeca cuando tú lo eliges.";

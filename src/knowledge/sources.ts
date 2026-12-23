@@ -44,12 +44,12 @@ const FLAC_RFC: Source = {
   year: 2024,
   href: 'https://www.rfc-editor.org/rfc/rfc9639.html',
   pdf: 'papers/rfc-9639-flac.pdf',
-  licence: 'IETF Trust — RFC, freely redistributable unmodified',
+  licence: 'IETF Trust, RFC, freely redistributable unmodified',
 }
 
 const WEBCODECS: Source = {
   kind: 'standard',
-  title: 'WebCodecs — the browser\'s built-in video and audio encoders',
+  title: 'WebCodecs: the browser\'s built-in video and audio encoders',
   publisher: 'W3C',
   year: 2026,
   href: 'https://www.w3.org/TR/webcodecs/',
@@ -57,7 +57,7 @@ const WEBCODECS: Source = {
 
 const ZIP_APPNOTE: Source = {
   kind: 'standard',
-  title: 'APPNOTE.TXT — .ZIP File Format Specification, version 6.3.10',
+  title: 'APPNOTE.TXT: .ZIP File Format Specification, version 6.3.10',
   publisher: 'PKWARE',
   year: 2022,
   href: 'https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT',
@@ -67,14 +67,14 @@ export const SOURCES: Record<string, Source[]> = {
   'what-is-a-file-format': [
     {
       kind: 'standard',
-      title: 'MIME Sniffing Standard — how software reads a file\'s contents rather than trusting its name',
+      title: 'MIME Sniffing Standard: how software reads a file\'s contents rather than trusting its name',
       publisher: 'WHATWG',
       year: 2026,
       href: 'https://mimesniff.spec.whatwg.org/',
     },
     {
       kind: 'standard',
-      title: 'QuickTime File Format — the container MOV uses, and MP4 grew from',
+      title: 'QuickTime File Format: the container MOV uses, and MP4 grew from',
       publisher: 'Apple',
       href: 'https://developer.apple.com/documentation/quicktime-file-format',
     },
@@ -99,7 +99,7 @@ export const SOURCES: Record<string, Source[]> = {
     },
     {
       kind: 'paper',
-      title: 'Color Image Quantization for Frame Buffer Display (median cut — how 256 colours are chosen for a GIF)',
+      title: 'Color Image Quantization for Frame Buffer Display (median cut: how 256 colours are chosen for a GIF)',
       authors: 'Paul Heckbert',
       publisher: 'ACM SIGGRAPH',
       year: 1982,
@@ -115,7 +115,7 @@ export const SOURCES: Record<string, Source[]> = {
       year: 2013,
       href: 'https://arxiv.org/abs/1602.04845',
       pdf: 'papers/valin-2013-opus-music-coding.pdf',
-      licence: 'CC BY 4.0 — Valin, Maxwell, Terriberry, Vos (authors\' version, arXiv:1602.04845)',
+      licence: 'CC BY 4.0: Valin, Maxwell, Terriberry, Vos (authors\' version, arXiv:1602.04845)',
     },
     FLAC_RFC,
     {
@@ -157,7 +157,7 @@ export const SOURCES: Record<string, Source[]> = {
   'converting-folders': [
     {
       kind: 'standard',
-      title: 'File and Directory Entries API — how a dropped folder is read',
+      title: 'File and Directory Entries API: how a dropped folder is read',
       publisher: 'W3C WICG',
       year: 2025,
       href: 'https://wicg.github.io/entries-api/',
@@ -175,7 +175,7 @@ export const SOURCES: Record<string, Source[]> = {
     },
     {
       kind: 'paper',
-      title: 'Bringing the Web up to Speed with WebAssembly — how the FLAC encoder and HEIC decoder run in the page',
+      title: 'Bringing the Web up to Speed with WebAssembly: how the FLAC encoder and HEIC decoder run in the page',
       authors: 'Andreas Haas, Andreas Rossberg, Derek L. Schuff, Ben L. Titzer et al.',
       publisher: 'ACM PLDI',
       year: 2017,

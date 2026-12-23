@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 import { imageFormatMeta, imageFormatSupported } from './formats'
 import { isHeicFile } from './heicSniff'
 import { withExtension } from './humanise'
@@ -16,7 +17,7 @@ export async function convertImage(
 ): Promise<ConvertedFile> {
   const meta = imageFormatMeta(settings.format)
   if (!(await imageFormatSupported(settings.format))) {
-    throw new Error(`This browser can’t write ${meta.label} — try JPEG or PNG`)
+    throw new Error(getT()('msg.image_write', { format: meta.label }))
   }
 
   // ⚠️ **Before the decode, and it stays there.** `decodeImage` is
@@ -54,7 +55,7 @@ export async function convertImage(
         meta,
       )
     }
-    if (!blob) throw new Error('The image couldn’t be encoded')
+    if (!blob) throw new Error(getT()('msg.image_encode'))
     onProgress(1)
 
     return { blob, name: withExtension(file.name, meta.ext) }
@@ -146,7 +147,7 @@ async function heicToBitmap(file: File): Promise<ImageBitmap> {
     // and when real iPhone photos failed there was nothing on the row to say
     // why — the message blamed the file and hid the decoder.
     const why = e instanceof Error ? e.message : String(e)
-    throw new Error(`This HEIC couldn’t be decoded — ${why}`)
+    throw new Error(getT()('msg.heic_decode', { why }))
   }
 }
 
@@ -177,7 +178,7 @@ export async function decodeImage(file: File): Promise<ImageBitmap> {
       })
       return await createImageBitmap(img)
     } catch {
-      throw new Error('This image couldn’t be decoded — it may be corrupt or use a format this browser can’t read')
+      throw new Error(getT()('msg.image_decode'))
     } finally {
       URL.revokeObjectURL(url)
     }

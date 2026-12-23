@@ -1,3 +1,5 @@
+import { getT } from '../i18n/runtime.ts'
+
 // Three of these moved to @unisim/media with the video pipeline — the package
 // needs them (a trim window's error message is a clock time; an output filename
 // is an extension swap) and duplicating them here would be exactly the drift
@@ -5,14 +7,15 @@
 // unchanged, and so there is still one obvious place to look for them.
 export { formatDuration, parseClock, withExtension } from '@unisim/media'
 
-/** "14.2 MB" — file sizes, always one decimal above a kilobyte. */
+/** "14.2 MB" — file sizes, always one decimal above a kilobyte, in the app's language. */
 export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
+  const t = getT()
+  if (bytes < 1024) return t('common.size_b', { n: bytes })
   const kb = bytes / 1024
-  if (kb < 1024) return `${kb.toFixed(0)} KB`
+  if (kb < 1024) return t('common.size_kb', { n: t.dec(kb, 0) })
   const mb = kb / 1024
-  if (mb < 1024) return `${mb.toFixed(1)} MB`
-  return `${(mb / 1024).toFixed(2)} GB`
+  if (mb < 1024) return t('common.size_mb', { n: t.dec(mb, 1) })
+  return t('common.size_gb', { n: t.dec(mb / 1024, 2) })
 }
 
 /** "48 kHz" — sample rates read in kHz, dropping a trailing .0. */

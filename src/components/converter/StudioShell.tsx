@@ -1,5 +1,6 @@
 import { PrivacyNote } from '@unisim/sdk'
 import type { ReactNode } from 'react'
+import { useT } from '../../i18n'
 import { CONTAINER } from '../../lib/layout'
 import { DROP_COPY } from '../../lib/formats'
 import DropZone from './DropZone'
@@ -33,6 +34,7 @@ import type { MediaKind } from '../../lib/types'
 // work grammatically and say less — and "your documents" in particular is the
 // specific reassurance, because a document is the thing most likely to be under
 // an NDA or a duty of care. Inherited from the strip this replaced.
+// In English in every language: <PrivacyNote> translates these exact words itself.
 const SUBJECT: Record<MediaKind, string> = {
   audio: 'Your audio files',
   image: 'Your images',
@@ -49,6 +51,7 @@ export default function StudioShell({
   targetExt: string
   panel: ReactNode
 }) {
+  const t = useT()
   // Select the whole array, then filter during render: a selector that returns
   // `items.filter(...)` builds a new array on every call, which fails zustand's
   // snapshot-identity check and spins React into an infinite re-render.
@@ -93,8 +96,8 @@ export default function StudioShell({
             <DropZone
               onFiles={(files) => addDropped(files, kind)}
               accept={copy.accept}
-              title={copy.emptyTitle}
-              formatsLine={copy.formatsLine}
+              title={t(copy.emptyTitle)}
+              formatsLine={t(copy.formatsLine)}
             />
           ) : (
             <FileQueue kind={kind} targetExt={targetExt} />

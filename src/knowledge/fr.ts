@@ -58,7 +58,7 @@ Certains fichiers ne peuvent pas du tout être convertis ici, généralement par
     group: 'Fonctionnement',
     title: 'Ce que Universal Converter peut convertir',
     summary: 'Les onglets, les formats qu’ils acceptent et ce qu’ils produisent.',
-    body: `Universal Converter comporte cinq onglets. **All** (tout) accepte n’importe quoi et range chaque fichier dans le bon onglet à votre place. Les quatre autres traitent chacun un type de fichier.
+    body: `Universal Converter comporte cinq onglets. **Tout** accepte n’importe quoi et range chaque fichier dans le bon onglet à votre place. Les quatre autres traitent chacun un type de fichier.
 
 ## Audio
 
@@ -80,7 +80,7 @@ Certains fichiers ne peuvent pas du tout être convertis ici, généralement par
 - Vous pouvez couper, redimensionner et régler la qualité. Une coupe commence à l’image clé la plus proche, une image complète dont dépendent les images voisines ; elle peut donc débuter un peu avant le point choisi.
 - La sortie MP4 exige un navigateur doté d’un encodeur vidéo H.264 intégré, comme Chrome, Edge ou Safari 16.4 ou plus récent.
 
-## Files (documents)
+## Fichiers
 
 - **Entrée :** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV et JSON.
 - **Sortie :** PDF, texte brut, HTML et Markdown. CSV et JSON ne sont proposés que si le fichier contient déjà des lignes et des colonnes, comme un fichier CSV ou JSON.
@@ -89,16 +89,16 @@ Certains fichiers ne peuvent pas du tout être convertis ici, généralement par
 
 Certaines opérations transforment un type de fichier en un autre, et chacune indique ce qu’elle sacrifie avant de commencer :
 
-- **Save as one PDF.** Chaque image de la file devient une page. La transparence est remplacée par du blanc et le texte n’est pas sélectionnable.
-- **Save the sound only.** Extrait la piste sonore d’une vidéo, en MP3, M4A ou WAV.
-- **Join into one PDF.** Tous les documents de la file dans un seul fichier, chacun commençant sur une nouvelle page.`,
+- **Enregistrer en un seul PDF.** Chaque image de la file devient une page. La transparence est remplacée par du blanc et le texte n’est pas sélectionnable.
+- **Enregistrer seulement le son.** Extrait la piste sonore d’une vidéo, en MP3, M4A ou WAV.
+- **Réunir en un seul PDF.** Tous les documents de la file dans un seul fichier, chacun commençant sur une nouvelle page.`,
   },
   {
     id: 'converting-documents',
     group: 'Fonctionnement',
     title: 'Convertir des documents',
     summary: 'Ce qui est conservé depuis Word et d’autres fichiers, et ce qui ne l’est pas.',
-    body: `L’onglet Files lit un document, en dégage la structure, puis réécrit cette structure dans le format choisi. Il ne photographie pas chaque page. C’est pourquoi le résultat contient du vrai texte sélectionnable, mais aussi pourquoi il ne ressemble pas exactement à l’original.
+    body: `L’onglet Fichiers lit un document, en dégage la structure, puis réécrit cette structure dans le format choisi. Il ne photographie pas chaque page. C’est pourquoi le résultat contient du vrai texte sélectionnable, mais aussi pourquoi il ne ressemble pas exactement à l’original.
 
 ## Ce qui est conservé
 
@@ -129,7 +129,7 @@ Les PDF sont écrits avec des polices standard que tout lecteur PDF possède dé
 - Pour un tableur, enregistrez-le d’abord en CSV, puis convertissez ce fichier.
 - Pour une présentation, exportez-la en PDF depuis le programme qui l’a créée.
 - Pour modifier, découper ou signer un PDF, utilisez Universal PDF. Cette application écrit des PDF mais ne les lit pas.
-- Placez plusieurs documents dans la file et utilisez **Join into one PDF** pour les réunir en un seul fichier.`,
+- Placez plusieurs documents dans la file et utilisez **Réunir en un seul PDF** pour les réunir en un seul fichier.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ Les PDF sont écrits avec des polices standard que tout lecteur PDF possède dé
 
 ## Ajouter un dossier
 
-1. Faites glisser le dossier sur le cercle de dépôt. Sur un ordinateur, vous pouvez aussi utiliser **or choose a folder** (ou choisir un dossier) sous le cercle. Les téléphones ne permettent de choisir que des fichiers isolés, donc cette option n’y apparaît pas.
+1. Faites glisser le dossier sur le cercle de dépôt. Sur un ordinateur, vous pouvez aussi utiliser **ou choisir un dossier** sous le cercle. Les téléphones ne permettent de choisir que des fichiers isolés, donc cette option n’y apparaît pas.
 2. L’application parcourt le dossier et tous ses sous-dossiers, et range chaque fichier dans le bon onglet : images, audio, vidéo ou documents.
 3. Choisissez vos réglages dans chaque onglet et convertissez comme d’habitude.
 

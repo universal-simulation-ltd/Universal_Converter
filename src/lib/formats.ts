@@ -1,4 +1,5 @@
 import { aacSupported } from '@unisim/media'
+import { getT, type MessageKey } from '../i18n/runtime.ts'
 import { DOC_INPUT_EXTS } from './doc'
 import { flacSupported } from './flac'
 import { opusSupported } from './opus'
@@ -14,8 +15,8 @@ export interface FormatMeta<T extends string> {
   /** Does a quality/bitrate setting apply? */
   lossy: boolean
   engine: Engine
-  /** One line, shown under the format chips when selected. */
-  blurb: string
+  /** One line, shown under the format chips when selected: a key, so it follows the language. */
+  blurb: MessageKey
 }
 
 // ── Audio ────────────────────────────────────────────────────────────────────
@@ -26,13 +27,13 @@ export interface FormatMeta<T extends string> {
 // and `audioFormatSupported()` to decide what to disable, so enabling one more
 // is a one-line change here.
 export const AUDIO_FORMATS: FormatMeta<AudioFormat>[] = [
-  { id: 'mp3',  label: 'MP3',  ext: 'mp3',  mime: 'audio/mpeg', lossy: true,  engine: 'lame',     blurb: 'Plays everywhere. The default choice for sharing audio.' },
-  { id: 'wav',  label: 'WAV',  ext: 'wav',  mime: 'audio/wav',  lossy: false, engine: 'built-in', blurb: 'Uncompressed PCM — the safe interchange format. Large files.' },
-  { id: 'aiff', label: 'AIFF', ext: 'aiff', mime: 'audio/aiff', lossy: false, engine: 'built-in', blurb: 'Uncompressed, Apple’s counterpart to WAV.' },
-  { id: 'flac', label: 'FLAC', ext: 'flac', mime: 'audio/flac', lossy: false, engine: 'libflac',  blurb: 'Lossless and compressed — about half the size of WAV.' },
-  { id: 'm4a',  label: 'M4A',  ext: 'm4a',  mime: 'audio/mp4',  lossy: true,  engine: 'built-in', blurb: 'AAC in an MP4 container — Apple’s default, small and clean.' },
-  { id: 'ogg',  label: 'OGG',  ext: 'ogg',  mime: 'audio/ogg',  lossy: true,  engine: 'ffmpeg',   blurb: 'Vorbis — open format, good quality per kilobyte.' },
-  { id: 'opus', label: 'Opus', ext: 'opus', mime: 'audio/ogg',  lossy: true,  engine: 'built-in', blurb: 'Best quality at low bitrates. Ideal for speech and podcasts.' },
+  { id: 'mp3',  label: 'MP3',  ext: 'mp3',  mime: 'audio/mpeg', lossy: true,  engine: 'lame',     blurb: 'formats.mp3' },
+  { id: 'wav',  label: 'WAV',  ext: 'wav',  mime: 'audio/wav',  lossy: false, engine: 'built-in', blurb: 'formats.wav' },
+  { id: 'aiff', label: 'AIFF', ext: 'aiff', mime: 'audio/aiff', lossy: false, engine: 'built-in', blurb: 'formats.aiff' },
+  { id: 'flac', label: 'FLAC', ext: 'flac', mime: 'audio/flac', lossy: false, engine: 'libflac',  blurb: 'formats.flac' },
+  { id: 'm4a',  label: 'M4A',  ext: 'm4a',  mime: 'audio/mp4',  lossy: true,  engine: 'built-in', blurb: 'formats.m4a' },
+  { id: 'ogg',  label: 'OGG',  ext: 'ogg',  mime: 'audio/ogg',  lossy: true,  engine: 'ffmpeg',   blurb: 'formats.ogg' },
+  { id: 'opus', label: 'Opus', ext: 'opus', mime: 'audio/ogg',  lossy: true,  engine: 'built-in', blurb: 'formats.opus' },
 ]
 
 // ── Images ───────────────────────────────────────────────────────────────────
@@ -40,16 +41,16 @@ export const AUDIO_FORMATS: FormatMeta<AudioFormat>[] = [
 // download. AVIF support varies by browser, so it's probed at runtime
 // (see `imageFormatSupported`) rather than assumed.
 export const IMAGE_FORMATS: FormatMeta<ImageFormat>[] = [
-  { id: 'webp', label: 'WebP', ext: 'webp', mime: 'image/webp', lossy: true,  engine: 'built-in', blurb: 'Smaller than JPEG at the same quality, and it keeps transparency.' },
-  { id: 'jpeg', label: 'JPEG', ext: 'jpg',  mime: 'image/jpeg', lossy: true,  engine: 'built-in', blurb: 'Universal. No transparency — anything see-through fills with white.' },
-  { id: 'png',  label: 'PNG',  ext: 'png',  mime: 'image/png',  lossy: false, engine: 'built-in', blurb: 'Lossless with transparency. Best for screenshots, logos and line art.' },
-  { id: 'avif', label: 'AVIF', ext: 'avif', mime: 'image/avif', lossy: true,  engine: 'built-in', blurb: 'Usually the smallest of these, but slower to encode and newer to support.' },
+  { id: 'webp', label: 'WebP', ext: 'webp', mime: 'image/webp', lossy: true,  engine: 'built-in', blurb: 'formats.webp' },
+  { id: 'jpeg', label: 'JPEG', ext: 'jpg',  mime: 'image/jpeg', lossy: true,  engine: 'built-in', blurb: 'formats.jpeg' },
+  { id: 'png',  label: 'PNG',  ext: 'png',  mime: 'image/png',  lossy: false, engine: 'built-in', blurb: 'formats.png' },
+  { id: 'avif', label: 'AVIF', ext: 'avif', mime: 'image/avif', lossy: true,  engine: 'built-in', blurb: 'formats.avif' },
   // GIF is the odd one out here for the same reason it is on the video tab:
   // no engine will encode one, so the palette, the LZW and the file are ours.
   // It is on the IMAGE tab as well as the video tab because an animated GIF
   // dropped here is an image by every other measure — and because until it was,
   // converting one produced a still with no warning at all.
-  { id: 'gif',  label: 'GIF',  ext: 'gif',  mime: 'image/gif',  lossy: true,  engine: 'built-in', blurb: '256 colours, and it animates inline in a chat, an email or a README. An animated GIF stays animated.' },
+  { id: 'gif',  label: 'GIF',  ext: 'gif',  mime: 'image/gif',  lossy: true,  engine: 'built-in', blurb: 'formats.gif_image' },
 ]
 
 // ── Video ────────────────────────────────────────────────────────────────────
@@ -66,8 +67,8 @@ export const IMAGE_FORMATS: FormatMeta<ImageFormat>[] = [
 // is still the moving picture you dropped, in another format; what it drops is
 // said in the blurb and again in the panel.
 export const VIDEO_FORMATS: FormatMeta<VideoTarget>[] = [
-  { id: 'mp4', label: 'MP4', ext: 'mp4', mime: 'video/mp4', lossy: true, engine: 'built-in', blurb: 'H.264 video with AAC audio — plays on everything.' },
-  { id: 'gif', label: 'GIF', ext: 'gif', mime: 'image/gif', lossy: true, engine: 'built-in', blurb: 'Silent, 256 colours, and it animates inline in a chat, an email or a README.' },
+  { id: 'mp4', label: 'MP4', ext: 'mp4', mime: 'video/mp4', lossy: true, engine: 'built-in', blurb: 'formats.mp4' },
+  { id: 'gif', label: 'GIF', ext: 'gif', mime: 'image/gif', lossy: true, engine: 'built-in', blurb: 'formats.gif_video' },
 ]
 
 export function videoFormatMeta(id: VideoTarget): FormatMeta<VideoTarget> {
@@ -132,35 +133,31 @@ export const ALL_ACCEPT = `${IMAGE_ACCEPT},${AUDIO_ACCEPT},${VIDEO_ACCEPT},${DOC
  * targets that must agree: the empty ring that owns the tab on arrival, and the
  * working circle in the right-hand column once something is queued. They accept
  * the same files and list the same formats, and the only way to be sure of that
- * is for there to be one copy of it.
+ * is for there to be one copy of it. The words are keys, read at render.
  */
 export const DROP_COPY: Record<
   MediaKind,
-  { accept: string; emptyTitle: string; moreTitle: string; formatsLine: string }
+  { accept: string; emptyTitle: MessageKey; formatsLine: MessageKey }
 > = {
   image: {
     accept: IMAGE_ACCEPT,
-    emptyTitle: 'Drop images here',
-    moreTitle: 'Drop more images here',
-    formatsLine: 'PNG, JPEG, HEIC, WebP, GIF, BMP, AVIF and SVG',
+    emptyTitle: 'drop.image',
+    formatsLine: 'drop.image_formats',
   },
   audio: {
     accept: AUDIO_ACCEPT,
-    emptyTitle: 'Drop audio here',
-    moreTitle: 'Drop more audio here',
-    formatsLine: 'WAV, MP3, M4A/AAC, FLAC, OGG, Opus, AIFF and WebM',
+    emptyTitle: 'drop.audio',
+    formatsLine: 'drop.audio_formats',
   },
   video: {
     accept: VIDEO_ACCEPT,
-    emptyTitle: 'Drop video here',
-    moreTitle: 'Drop more video here',
-    formatsLine: 'MP4, M4V and MOV',
+    emptyTitle: 'drop.video',
+    formatsLine: 'drop.video_formats',
   },
   document: {
     accept: DOCUMENT_ACCEPT,
-    emptyTitle: 'Drop documents here',
-    moreTitle: 'Drop more documents here',
-    formatsLine: 'DOCX, DOC, ODT, RTF, TXT, MD, HTML, CSV and JSON',
+    emptyTitle: 'drop.document',
+    formatsLine: 'drop.document_formats',
   },
 }
 
@@ -214,35 +211,26 @@ export function acceptsOn(ext: string, kind: MediaKind): boolean {
 
 /** The message shown on a row we refuse to queue. Names a way forward. */
 export function unsupportedMessage(ext: string, kind: MediaKind): string {
-  const named = ext ? ext.toUpperCase() : 'That file type'
-  if (kind === 'image') return `${named} isn’t supported yet — try PNG, JPEG, HEIC, WebP, GIF or AVIF`
+  const t = getT()
+  const format = ext ? ext.toUpperCase() : t('formats.that_type')
+  if (kind === 'image') return t('formats.no_image', { format })
   if (kind === 'video') {
     return ext === 'mkv' || ext === 'avi' || ext === 'wmv' || ext === 'flv'
-      ? `${named} is a container this converter can’t take apart — re-wrap it as MP4 or MOV first`
-      : `${named} isn’t supported yet — try MP4, M4V or MOV`
+      ? t('formats.no_container', { format })
+      : t('formats.no_video', { format })
   }
   if (kind === 'document') {
     // The three everybody tries, each with the reason and a way forward rather
     // than a flat refusal. A spreadsheet and a slide deck are the two most
     // common things dropped on a Files tab that it genuinely cannot do.
-    if (ext === 'pdf') {
-      return 'PDF is what this tab converts TO. To edit or split one, use Universal PDF'
-    }
-    if (ext === 'xlsx' || ext === 'xls' || ext === 'ods') {
-      return `${named} is a spreadsheet — save it as CSV from your spreadsheet app and this will convert it`
-    }
-    if (ext === 'pptx' || ext === 'ppt' || ext === 'odp' || ext === 'key') {
-      return `${named} is a slide deck — export it to PDF from the app that made it`
-    }
-    if (ext === 'pages' || ext === 'numbers') {
-      return `${named} is an Apple format nothing else can open — export it to DOCX or PDF from Pages first`
-    }
-    if (ext === 'epub' || ext === 'mobi' || ext === 'azw3') {
-      return `${named} is an e-book — this converter doesn’t read those yet`
-    }
-    return `${named} isn’t supported yet — try DOCX, DOC, ODT, RTF, TXT, MD, HTML, CSV or JSON`
+    if (ext === 'pdf') return t('formats.no_pdf')
+    if (ext === 'xlsx' || ext === 'xls' || ext === 'ods') return t('formats.no_sheet', { format })
+    if (ext === 'pptx' || ext === 'ppt' || ext === 'odp' || ext === 'key') return t('formats.no_slides', { format })
+    if (ext === 'pages' || ext === 'numbers') return t('formats.no_apple', { format })
+    if (ext === 'epub' || ext === 'mobi' || ext === 'azw3') return t('formats.no_ebook', { format })
+    return t('formats.no_document', { format })
   }
-  return `${named} isn’t supported yet — try WAV, MP3, M4A, FLAC or OGG`
+  return t('formats.no_audio', { format })
 }
 
 // Canvas encoders fail *silently* — an unsupported type falls back to PNG

@@ -1,4 +1,5 @@
 import { MENU } from '@unisim/sdk'
+import { useT } from '../../i18n'
 import { useConverterStore } from '../../stores/converterStore'
 import { useThemeStore } from '../../stores/themeStore'
 
@@ -48,6 +49,7 @@ const ROW = {
 type RowColours = (typeof ROW)['light' | 'dark']
 
 export default function AppMenu() {
+  const t = useT()
   const items = useConverterStore((s) => s.items)
   const running = useConverterStore((s) => s.running)
   const clearQueue = useConverterStore((s) => s.clearQueue)
@@ -59,7 +61,7 @@ export default function AppMenu() {
       <MenuRow
         c={c}
         icon="🧹"
-        label="Clear the queue"
+        label={t('app.clear_queue')}
         disabled={running || items.length === 0}
         // A wrapper, not `clearQueue` itself: MenuRow hands its onClick the
         // click event, which arrived as clearQueue's `kind` and cleared

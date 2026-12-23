@@ -1,11 +1,12 @@
 import { useId, useState, type TouchEvent } from 'react'
 import { Button, SelectCheckbox, SelectionBar, SwipeGroup, SwipeRow, useFileDrop, buttonClass } from '@unisim/sdk'
+import { useT } from '../../i18n'
 import { removeSwipe, selectSwipe, useListSelect } from '../../native/listGestures'
 import { PHONE } from '../../native/shell'
 import { useNT } from '../../native/strings'
 import { offerUndo } from '../../native/undo'
 import { LARGE_FILE_BYTES } from '../../lib/convert'
-import { DROP_COPY } from '../../lib/formats'
+import { DROP_COPY, unsupportedMessage } from '../../lib/formats'
 import { formatBytes } from '../../lib/humanise'
 import { useConverterStore } from '../../stores/converterStore'
 import type { MediaKind, QueueItem } from '../../lib/types'
@@ -28,6 +29,7 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
   const [expanded, setExpanded] = useState(false)
   const moreId = useId()
   const t = useNT()
+  const tr = useT()
   // The phone app's list gestures: swipe a row left to take it off the queue
   // (with Undo), right to select it; hold to select. Not while a batch runs,
   // when the website hides the ✕ as well.
@@ -53,10 +55,11 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
   // Per FILE, never per percent — the visible strip below carries a live
   // number, and reading that out was a counter nobody can follow.
   const announcement = current
-    ? `Converting ${current.file.name}`
+    ? tr('queue.converting_named', { name: current.file.name })
     : !running && doneCount + failedCount > 0
-      ? `Finished: ${doneCount} ${doneCount === 1 ? 'file' : 'files'} ready` +
-        (failedCount > 0 ? `, ${failedCount} couldn’t be converted` : '')
+      ? failedCount > 0
+        ? tr.plural('queue.finished_failed', failedCount, { finished: tr.plural('queue.finished', doneCount) })
+        : tr.plural('queue.finished', doneCount)
       : ''
 
   const renderRow = (item: QueueItem) => (
@@ -91,11 +94,11 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
         {announcement}
       </p>
       <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-        <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">Files</span>
+        <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">{tr('queue.title')}</span>
         <span className="ml-auto font-mono text-[11px] text-slate-400">
           {doneCount > 0
-            ? `${doneCount} of ${items.length} converted`
-            : `${items.length} queued · ${formatBytes(totalBytes)}`}
+            ? tr('queue.converted_of', { done: tr.num(doneCount), total: tr.num(items.length) })
+            : tr.plural('queue.queued', items.length, { size: formatBytes(totalBytes) })}
         </span>
       </div>
 
@@ -107,12 +110,12 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
           className="flex items-center gap-2 border-b border-slate-200 bg-orange-50/60 px-4 py-2.5 text-[12px] dark:border-slate-800 dark:bg-orange-950/20"
         >
           <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-orange-500" aria-hidden="true" />
-          <span className="shrink-0 font-semibold text-slate-600 dark:text-slate-300">Currently converting:</span>
+          <span className="shrink-0 font-semibold text-slate-600 dark:text-slate-300">{tr('queue.current')}</span>
           <span className="min-w-0 truncate font-semibold text-slate-900 dark:text-slate-100" title={current.folder + current.file.name}>
             {current.file.name}
           </span>
           <span className="ml-auto shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-            {Math.round(current.progress * 100)}%
+            {tr.pct(Math.round(current.progress * 100))}
           </span>
         </div>
       )}
@@ -141,9 +144,9 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
 
       <div className="grid grid-cols-[26px_minmax(0,1fr)_112px_72px_136px] gap-3 bg-slate-50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 max-sm:hidden dark:bg-slate-800/60">
         <span />
-        <span>File</span>
-        <span>Convert</span>
-        <span>Progress</span>
+        <span>{tr('queue.col_file')}</span>
+        <span>{tr('queue.col_convert')}</span>
+        <span>{tr('queue.col_progress')}</span>
         <span />
       </div>
 
@@ -165,7 +168,9 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
             aria-controls={expanded ? moreId : undefined}
             className="w-full rounded-lg px-3 py-2 text-[12px] font-semibold text-orange-800 hover:bg-orange-50 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 dark:text-orange-300 dark:hover:bg-orange-950/40"
           >
-            {expanded ? 'Show fewer' : `View all ${items.length} files (${items.length - COLLAPSED_ROWS} more)`}
+            {expanded
+              ? tr('queue.fewer')
+              : tr.plural('queue.view_all', items.length, { more: tr.num(items.length - COLLAPSED_ROWS) })}
           </button>
         </div>
       )}
@@ -191,6 +196,7 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
  * value, so picking the same file twice in a row fires a second `change`.
  */
 function AddMore({ kind }: { kind: MediaKind }) {
+  const tr = useT()
   const addDropped = useConverterStore((s) => s.addDropped)
   const running = useConverterStore((s) => s.running)
   const copy = DROP_COPY[kind]
@@ -213,7 +219,7 @@ function AddMore({ kind }: { kind: MediaKind }) {
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
-        Add more files
+        {tr('queue.add_more')}
       </button>
       <input {...drop.inputProps} className="hidden" />
     </div>
@@ -236,6 +242,7 @@ function Row({
   /** The phone app's swipes, hold and selection mode; null on the website. */
   phone: PhoneRow | null
 }) {
+  const tr = useT()
   const skipped = item.status === 'unsupported'
   const failed = item.status === 'failed'
   const large = item.file.size > LARGE_FILE_BYTES && !skipped
@@ -313,11 +320,12 @@ function Row({
             latter is 2.55:1, under AA's 4.5, and this is the size of type where
             that stops being a technicality. */}
         <span className={`block font-mono text-[10.5px] ${skipped || failed ? 'text-red-700 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'}`}>
-          {item.error ??
+          {(skipped ? unsupportedMessage(item.ext, item.kind) : item.error) ??
             [
               formatBytes(item.file.size),
               item.detail,
-              large ? 'large file — may run out of memory' : null,
+              item.frames ? tr.plural('queue.frames', item.frames) : null,
+              large ? tr('queue.large') : null,
             ]
               .filter(Boolean)
               .join(' · ')}
@@ -331,8 +339,10 @@ function Row({
                 two tracks over already says `png → jpg`; below it, that column
                 is hidden, so this is the only place the answer to "what am I
                 getting?" appears at all. */}
-            <span className="font-mono font-bold uppercase text-orange-700 sm:hidden dark:text-orange-400">
-              → {targetExt}
+            {/* Upper case in JS, not CSS: with `lang="tr"` the CSS turns
+                gif into GİF, and a format's name is the same everywhere. */}
+            <span className="font-mono font-bold text-orange-700 sm:hidden dark:text-orange-400">
+              → {targetExt.toUpperCase()}
             </span>
             {/* `whitespace-nowrap` is load-bearing, and it covers the WORD as
                 well as the number: in a 146px column this line otherwise breaks
@@ -346,21 +356,28 @@ function Row({
                   The arrow is the app's existing word for "out". A queued row
                   needs no such help: "≈ … expected" already says it. */}
               {item.result && <span className="hidden font-bold text-orange-700 sm:inline dark:text-orange-400">→ </span>}
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
-                {item.result ? formatBytes(outBytes) : `≈ ${formatBytes(outBytes)}`}
-              </span>
-              {!item.result && <span className="text-slate-500 dark:text-slate-400"> expected</span>}
+              {item.result ? (
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{formatBytes(outBytes)}</span>
+              ) : (
+                <span className="text-slate-500 dark:text-slate-400">
+                  {tr.rich('queue.expected', {
+                    size: (
+                      <span className="font-semibold text-slate-900 dark:text-slate-100">{`≈ ${formatBytes(outBytes)}`}</span>
+                    ),
+                  })}
+                </span>
+              )}
             </span>
             {growth != null && growth >= 1.5 && (
               // Amber, not red: a bigger file is a surprise worth flagging and
               // not a failure. The row converts perfectly well either way.
               <span className="whitespace-nowrap rounded border border-amber-200 bg-amber-50 px-1.5 py-px font-semibold text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
-                {growth < 10 ? growth.toFixed(1) : Math.round(growth)}× bigger
+                {tr('queue.bigger', { n: growth < 10 ? tr.dec(growth, 1) : tr.dec(growth, 0) })}
               </span>
             )}
             {savedPct != null && savedPct > 0 && (
               <span className="whitespace-nowrap rounded border border-emerald-200 bg-emerald-50 px-1.5 py-px font-semibold text-emerald-800 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-300">
-                {savedPct}% smaller
+                {tr('queue.smaller', { pct: tr.pct(savedPct) })}
               </span>
             )}
           </span>
@@ -403,7 +420,7 @@ function Row({
         {(item.status === 'queued' || item.status === 'converting') && (
           <span
             role="progressbar"
-            aria-label={`Converting ${item.file.name}`}
+            aria-label={tr('queue.converting_named', { name: item.file.name })}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(item.progress * 100)}
@@ -424,17 +441,17 @@ function Row({
             type="button"
             onClick={onDownload}
             // Which file, by the name it will be SAVED as.
-            aria-label={`Save ${item.result?.name ?? item.file.name}`}
+            aria-label={tr('queue.save_named', { name: item.result?.name ?? item.file.name })}
             className={buttonClass('soft', 'sm')}
           >
-            Save
+            {tr('queue.save')}
           </button>
         )}
         {removable && !selecting && (
           <button
             type="button"
             onClick={onRemove}
-            aria-label={`Remove ${item.file.name}`}
+            aria-label={tr('queue.remove_named', { name: item.file.name })}
             className="rounded-md px-1.5 py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -485,12 +502,13 @@ interface PhoneRow {
 // Status is carried by a semantic dot plus a word — never by the accent orange,
 // so "done" and "failed" read at a glance without competing with the brand.
 function Status({ item }: { item: QueueItem }) {
+  const tr = useT()
   const map = {
-    queued: { dot: 'bg-slate-400', text: 'text-slate-500 dark:text-slate-400', label: 'Queued' },
-    converting: { dot: 'bg-orange-500', text: 'text-slate-600 dark:text-slate-300', label: `${Math.round(item.progress * 100)}%` },
-    done: { dot: 'bg-[#2F9E57]', text: 'text-slate-600 dark:text-slate-300', label: 'Done' },
-    failed: { dot: 'bg-[#D5443A]', text: 'text-red-700 dark:text-red-400', label: 'Failed' },
-    unsupported: { dot: 'bg-[#D5443A]', text: 'text-red-700 dark:text-red-400', label: 'Skipped' },
+    queued: { dot: 'bg-slate-400', text: 'text-slate-500 dark:text-slate-400', label: tr('queue.st_queued') },
+    converting: { dot: 'bg-orange-500', text: 'text-slate-600 dark:text-slate-300', label: tr.pct(Math.round(item.progress * 100)) },
+    done: { dot: 'bg-[#2F9E57]', text: 'text-slate-600 dark:text-slate-300', label: tr('queue.st_done') },
+    failed: { dot: 'bg-[#D5443A]', text: 'text-red-700 dark:text-red-400', label: tr('queue.st_failed') },
+    unsupported: { dot: 'bg-[#D5443A]', text: 'text-red-700 dark:text-red-400', label: tr('queue.st_skipped') },
   }[item.status]
 
   return (

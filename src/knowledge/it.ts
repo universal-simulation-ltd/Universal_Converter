@@ -58,7 +58,7 @@ Alcuni file non si possono proprio convertire qui, di solito perché leggerli ri
     group: 'Come funziona',
     title: 'Che cosa può convertire Universal Converter',
     summary: 'Le schede, i formati che accettano e ciò che producono.',
-    body: `Universal Converter ha cinque schede. **All** (tutto) accetta qualsiasi cosa e mette ogni file nella scheda giusta al posto tuo. Le altre quattro gestiscono ciascuna un tipo di file.
+    body: `Universal Converter ha cinque schede. **Tutto** accetta qualsiasi cosa e mette ogni file nella scheda giusta al posto tuo. Le altre quattro gestiscono ciascuna un tipo di file.
 
 ## Audio
 
@@ -67,7 +67,7 @@ Alcuni file non si possono proprio convertire qui, di solito perché leggerli ri
 - Puoi tagliare, cambiare la frequenza di campionamento, passare a mono e uniformare il volume. Dati come titolo e artista possono essere copiati nei file MP3 e Opus.
 - Trascina qui un video per averne solo l’audio.
 
-## Images (immagini)
+## Immagini
 
 - **In entrata:** PNG, JPEG, HEIC e HEIF dell’iPhone, WebP, GIF, BMP, AVIF e SVG.
 - **In uscita:** WebP, JPEG, PNG, AVIF se il tuo browser sa scriverlo, e GIF.
@@ -80,7 +80,7 @@ Alcuni file non si possono proprio convertire qui, di solito perché leggerli ri
 - Puoi tagliare, ridimensionare e regolare la qualità. I tagli partono dal fotogramma chiave più vicino, un’immagine completa da cui dipendono i fotogrammi vicini, quindi un taglio può iniziare poco prima del punto scelto.
 - L’uscita MP4 richiede un browser con un codificatore video H.264 integrato, come Chrome, Edge o Safari 16.4 o successivi.
 
-## Files (documenti)
+## File
 
 - **In entrata:** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV e JSON.
 - **In uscita:** PDF, testo semplice, HTML e Markdown. CSV e JSON sono proposti solo quando il file ha già righe e colonne, come un file CSV o JSON.
@@ -89,16 +89,16 @@ Alcuni file non si possono proprio convertire qui, di solito perché leggerli ri
 
 Alcune operazioni trasformano un tipo di file in un altro, e ognuna dice che cosa sacrifica prima di iniziare:
 
-- **Save as one PDF.** Ogni immagine in coda diventa una pagina. La trasparenza viene riempita di bianco e il testo non è selezionabile.
-- **Save the sound only.** Estrae la traccia audio da un video, come MP3, M4A o WAV.
-- **Join into one PDF.** Tutti i documenti in coda in un unico file, ciascuno a partire da una nuova pagina.`,
+- **Salva come unico PDF.** Ogni immagine in coda diventa una pagina. La trasparenza viene riempita di bianco e il testo non è selezionabile.
+- **Salva solo l’audio.** Estrae la traccia audio da un video, come MP3, M4A o WAV.
+- **Unisci in un unico PDF.** Tutti i documenti in coda in un unico file, ciascuno a partire da una nuova pagina.`,
   },
   {
     id: 'converting-documents',
     group: 'Come funziona',
     title: 'Convertire documenti',
     summary: 'Che cosa si conserva da Word e da altri file, e che cosa no.',
-    body: `La scheda Files legge un documento, ne ricava la struttura e poi riscrive quella struttura nel formato che scegli. Non fotografa ogni pagina. Per questo il risultato ha testo vero e selezionabile, ma anche per questo non ha esattamente lo stesso aspetto dell’originale.
+    body: `La scheda File legge un documento, ne ricava la struttura e poi riscrive quella struttura nel formato che scegli. Non fotografa ogni pagina. Per questo il risultato ha testo vero e selezionabile, ma anche per questo non ha esattamente lo stesso aspetto dell’originale.
 
 ## Che cosa si conserva
 
@@ -129,7 +129,7 @@ I PDF vengono scritti con caratteri standard che ogni lettore PDF possiede già.
 - Per un foglio di calcolo, salvalo prima come CSV e converti quello.
 - Per una presentazione, esportala in PDF dal programma con cui l’hai creata.
 - Per modificare, dividere o firmare un PDF, usa Universal PDF. Quest’app scrive PDF ma non li legge.
-- Metti in coda più documenti e usa **Join into one PDF** per unirli in un unico file.`,
+- Metti in coda più documenti e usa **Unisci in un unico PDF** per unirli in un unico file.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ I PDF vengono scritti con caratteri standard che ogni lettore PDF possiede già.
 
 ## Come aggiungere una cartella
 
-1. Trascina la cartella sul cerchio. Su un computer puoi anche usare **or choose a folder** (oppure scegli una cartella) sotto il cerchio. I telefoni permettono di scegliere solo singoli file, quindi lì questa opzione non compare.
+1. Trascina la cartella sul cerchio. Su un computer puoi anche usare **o scegli una cartella** sotto il cerchio. I telefoni permettono di scegliere solo singoli file, quindi lì questa opzione non compare.
 2. L’app esamina la cartella e tutte le sue sottocartelle, e mette ogni file nella scheda giusta: immagini, audio, video o documenti.
 3. Scegli le impostazioni in ogni scheda e converti come al solito.
 

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { buttonClass } from '@unisim/sdk'
+import { getT, useT, type MessageKey } from '../../i18n'
+import { explain } from '../../lib/packageMessages'
 import { AudioDecodeError, convertAudio } from '../../lib/convert'
 import { saveBlob } from '../../lib/download'
 import { buildPdf, imageToJpeg } from '../../lib/pdf'
@@ -32,12 +34,12 @@ export default function OtherExports({ kind }: { kind: MediaKind }) {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
+  const t = useT()
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Other exports</h2>
+      <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('extras.title')}</h2>
       <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-        These change what the file <em>is</em>, not just its format — so each one loses something.
-        What, is written below.
+        {t.rich('extras.intro', { is: <em>{t('extras.intro_is')}</em> })}
       </p>
       <div className="mt-3">{children}</div>
     </section>
@@ -45,6 +47,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 function ImagesToPdf() {
+  const t = useT()
   const items = useConverterStore((s) => s.items)
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(0)
@@ -67,7 +70,7 @@ function ImagesToPdf() {
       }
       saveBlob(buildPdf(pages, 'Universal Converter'), 'pictures.pdf')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not build the PDF.')
+      setError(err instanceof Error ? explain(err.message) : getT()('extras.build_failed'))
     } finally {
       setBusy(false)
     }
@@ -76,16 +79,13 @@ function ImagesToPdf() {
   return (
     <Shell>
       <p className="text-xs text-slate-700 dark:text-slate-300">
-        <span className="font-semibold text-slate-900 dark:text-slate-100">Save as one PDF</span> — every picture in the
-        queue becomes a page, in the order they are listed.
+        {t.rich('extras.pics', { b: <span className="font-semibold text-slate-900 dark:text-slate-100">{t('extras.pics_b')}</span> })}
       </p>
       <ul className="mt-2 space-y-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-        <li>• Pages are JPEG, so this is <span className="font-medium">lossy</span> — a screenshot
-          of text will soften slightly.</li>
-        <li>• <span className="font-medium">Transparency is flattened onto white</span>, because
-          JPEG has no transparency.</li>
-        <li>• Long edges are capped at 2000px to keep the file sendable.</li>
-        <li>• It is a picture in a PDF, not a document — there is no selectable text.</li>
+        <li>• {t.rich('extras.pics_1', { b: <span className="font-medium">{t('extras.pics_1b')}</span> })}</li>
+        <li>• {t.rich('extras.pics_2', { b: <span className="font-medium">{t('extras.pics_2b')}</span> })}</li>
+        <li>• {t('extras.pics_3')}</li>
+        <li>• {t('extras.pics_4')}</li>
       </ul>
 
       <button
@@ -95,10 +95,10 @@ function ImagesToPdf() {
         className={`${buttonClass()} mt-3 w-full`}
       >
         {busy
-          ? `Building… ${done}/${pictures.length}`
+          ? t('extras.building', { done: t.num(done), total: t.num(pictures.length) })
           : pictures.length === 0
-            ? 'Add some pictures first'
-            : `Save ${pictures.length} picture${pictures.length === 1 ? '' : 's'} as a PDF`}
+            ? t('extras.pics_none')
+            : t.plural('extras.pics_save', pictures.length)}
       </button>
 
       {error && <p className="mt-2 text-xs text-red-700 dark:text-red-400">{error}</p>}
@@ -120,6 +120,7 @@ function ImagesToPdf() {
  * "merge" path would be a second layout engine to keep in step with this one.
  */
 function DocumentsToOnePdf() {
+  const t = useT()
   const items = useConverterStore((s) => s.items)
   const settings = useConverterStore((s) => s.document)
   const [busy, setBusy] = useState(false)
@@ -143,9 +144,9 @@ function DocumentsToOnePdf() {
       }
       const result = await mergeToPdf(parts, settings.pdf)
       saveBlob(result.blob, 'documents.pdf')
-      setNotes(result.notices.map((n) => n.message))
+      setNotes(result.notices.map((n) => explain(n.message)))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not build the PDF.')
+      setError(err instanceof Error ? explain(err.message) : getT()('extras.build_failed'))
     } finally {
       setBusy(false)
     }
@@ -154,15 +155,12 @@ function DocumentsToOnePdf() {
   return (
     <Shell>
       <p className="text-xs text-slate-700 dark:text-slate-300">
-        <span className="font-semibold text-slate-900 dark:text-slate-100">Join into one PDF</span> — every document in
-        the queue, one after another, in the order they are listed.
+        {t.rich('extras.docs', { b: <span className="font-semibold text-slate-900 dark:text-slate-100">{t('extras.docs_b')}</span> })}
       </p>
       <ul className="mt-2 space-y-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-        <li>• Each document starts on a <span className="font-medium">new page</span>, with its
-          filename as a heading so you can still tell them apart.</li>
-        <li>• The result is <span className="font-medium">one file</span>. There is no way to get
-          the separate documents back out of it here.</li>
-        <li>• It uses the page, font and margin settings from the panel above.</li>
+        <li>• {t.rich('extras.docs_1', { b: <span className="font-medium">{t('extras.docs_1b')}</span> })}</li>
+        <li>• {t.rich('extras.docs_2', { b: <span className="font-medium">{t('extras.docs_2b')}</span> })}</li>
+        <li>• {t('extras.docs_3')}</li>
       </ul>
 
       <button
@@ -172,15 +170,15 @@ function DocumentsToOnePdf() {
         className={`${buttonClass()} mt-3 w-full`}
       >
         {busy
-          ? `Reading… ${done}/${documents.length}`
+          ? t('extras.reading', { done: t.num(done), total: t.num(documents.length) })
           : documents.length === 0
-            ? 'Add some documents first'
+            ? t('extras.docs_none')
             // One document has nothing to join, and "Join 1 document into one
             // PDF" sat as a dark button under Convert offering the same file
             // twice. It says what would make it useful instead.
             : documents.length === 1
-              ? 'Add another document to join them'
-              : `Join ${documents.length} documents into one PDF`}
+              ? t('extras.docs_one_more')
+              : t.plural('extras.docs_join', documents.length)}
       </button>
 
       {error && <p className="mt-2 text-xs text-red-700 dark:text-red-400">{error}</p>}
@@ -197,13 +195,14 @@ function DocumentsToOnePdf() {
 }
 
 /** Formats worth offering for a soundtrack. The full list lives on the Audio tab. */
-const SOUNDTRACK_FORMATS: { id: AudioFormat; label: string; note: string }[] = [
-  { id: 'mp3', label: 'MP3', note: 'plays anywhere' },
-  { id: 'm4a', label: 'M4A', note: 'smaller, same quality' },
-  { id: 'wav', label: 'WAV', note: 'uncompressed, large' },
+const SOUNDTRACK_FORMATS: { id: AudioFormat; label: string; note: MessageKey }[] = [
+  { id: 'mp3', label: 'MP3', note: 'extras.sound_mp3' },
+  { id: 'm4a', label: 'M4A', note: 'extras.sound_m4a' },
+  { id: 'wav', label: 'WAV', note: 'extras.sound_wav' },
 ]
 
 function VideoToAudio() {
+  const t = useT()
   const items = useConverterStore((s) => s.items)
   const audio = useConverterStore((s) => s.audio)
   const [format, setFormat] = useState<AudioFormat>('mp3')
@@ -236,8 +235,8 @@ function VideoToAudio() {
       // says so in its own words.
       setError(
         err instanceof AudioDecodeError || !(err instanceof Error)
-          ? `Could not get any audio out of ${name}. It may not have a soundtrack at all.`
-          : `Could not save the sound of ${name}: ${err.message}`,
+          ? getT()('extras.sound_no_audio', { name })
+          : getT()('extras.sound_failed', { name, error: explain(err.message) }),
       )
     } finally {
       setBusyId(null)
@@ -247,16 +246,14 @@ function VideoToAudio() {
   return (
     <Shell>
       <p className="text-xs text-slate-700 dark:text-slate-300">
-        <span className="font-semibold text-slate-900 dark:text-slate-100">Save the sound only</span> — takes the
-        soundtrack out of a video.
+        {t.rich('extras.sound', { b: <span className="font-semibold text-slate-900 dark:text-slate-100">{t('extras.sound_b')}</span> })}
       </p>
       <p className="mt-2 rounded border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] leading-snug text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
-        <span className="font-semibold">There is no video in the result.</span> You get an audio
-        file and nothing else. To keep the picture, use the panel above instead.
+        {t.rich('extras.sound_warning', { b: <span className="font-semibold">{t('extras.sound_warning_b')}</span> })}
       </p>
 
       <div className="mt-3">
-        <span className="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">Save the sound as</span>
+        <span className="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">{t('extras.sound_as')}</span>
         <div className="flex flex-wrap gap-1.5">
           {SOUNDTRACK_FORMATS.map((f) => (
             <button
@@ -271,14 +268,14 @@ function VideoToAudio() {
               }`}
             >
               <span className="block font-semibold">{f.label}</span>
-              <span className="block text-slate-500 dark:text-slate-400">{f.note}</span>
+              <span className="block text-slate-500 dark:text-slate-400">{t(f.note)}</span>
             </button>
           ))}
         </div>
       </div>
 
       {videos.length === 0 ? (
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Add a video and it will appear here.</p>
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t('extras.sound_none')}</p>
       ) : (
         <ul className="mt-3 space-y-1.5">
           {videos.map((item) => (
@@ -289,7 +286,7 @@ function VideoToAudio() {
                 onClick={() => void run(item.id, item.file, item.file.name)}
                 className="w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
-                {busyId === item.id ? 'Working…' : `Sound from ${item.file.name}`}
+                {busyId === item.id ? t('extras.working') : t('extras.sound_from', { name: item.file.name })}
               </button>
             </li>
           ))}

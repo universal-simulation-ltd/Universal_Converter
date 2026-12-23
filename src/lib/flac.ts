@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 import { toInt16 } from './pcm.ts'
 
 // FLAC via libflacjs (MIT) — emscripten-compiled libFLAC (BSD). Both licences
@@ -90,7 +91,7 @@ export async function encodeFlac(
   onProgress: (fraction: number) => void = () => {},
 ): Promise<Blob> {
   const Flac = await loadFlac()
-  if (!Flac) throw new Error('The FLAC encoder couldn’t be loaded — check your connection and try again')
+  if (!Flac) throw new Error(getT()('msg.flac_load'))
 
   const numberOfChannels = channels.length
   const totalFrames = channels[0].length
@@ -103,7 +104,7 @@ export async function encodeFlac(
     COMPRESSION_LEVEL,
     totalFrames,
   )
-  if (!encoder) throw new Error('The FLAC encoder wouldn’t start for this file')
+  if (!encoder) throw new Error(getT()('msg.flac_start'))
 
   try {
     // The buffer handed to this callback is a view into wasm memory and is
@@ -111,7 +112,7 @@ export async function encodeFlac(
     const status = Flac.init_encoder_stream(encoder, (data, bytes) => {
       parts.push(new Uint8Array(data.subarray(0, bytes)))
     })
-    if (status !== 0) throw new Error(`The FLAC encoder wouldn’t start (status ${status})`)
+    if (status !== 0) throw new Error(getT()('msg.flac_status', { status }))
 
     const interleaved = new Int32Array(CHUNK * numberOfChannels)
     let lastYield = performance.now()
@@ -124,7 +125,7 @@ export async function encodeFlac(
       }
       const view = count === CHUNK ? interleaved : interleaved.subarray(0, count * numberOfChannels)
       if (!Flac.FLAC__stream_encoder_process_interleaved(encoder, view, count)) {
-        throw new Error(`FLAC encoding failed (encoder state ${Flac.FLAC__stream_encoder_get_state(encoder)})`)
+        throw new Error(getT()('msg.flac_failed', { state: Flac.FLAC__stream_encoder_get_state(encoder) }))
       }
       onProgress((offset + count) / totalFrames)
       // Yield so the progress bar repaints on long files. ⚠️ A TASK, not a
@@ -142,6 +143,6 @@ export async function encodeFlac(
     Flac.FLAC__stream_encoder_delete(encoder)
   }
 
-  if (parts.length === 0) throw new Error('The FLAC encoder returned nothing')
+  if (parts.length === 0) throw new Error(getT()('msg.flac_nothing'))
   return new Blob(parts as BlobPart[], { type: 'audio/flac' })
 }

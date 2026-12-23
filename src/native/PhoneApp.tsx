@@ -8,6 +8,7 @@ import { useThemeStore } from '../stores/themeStore'
 import { usePhoneNav } from './nav'
 import { Row } from './parts'
 import { PhoneBar, PhoneLayers, type PhoneAppInfo } from './screens'
+import { useT, type MessageKey } from '../i18n'
 import { useNT } from './strings'
 import { useTabOrder } from './tabOrder'
 import { UndoToast } from './undo'
@@ -28,12 +29,12 @@ const APP: PhoneAppInfo = {
 }
 
 // The tabs' own names, as the tab row shows them.
-const TAB_LABEL: Record<TabId, string> = {
-  all: 'All',
-  audio: 'Audio',
-  image: 'Images',
-  video: 'Video',
-  document: 'Files',
+const TAB_LABEL: Record<TabId, MessageKey> = {
+  all: 'tabs.all',
+  audio: 'tabs.audio',
+  image: 'tabs.image',
+  video: 'tabs.video',
+  document: 'tabs.document',
 }
 
 export function ConverterPhoneBar() {
@@ -43,12 +44,13 @@ export function ConverterPhoneBar() {
 /** "Opens on": the twin of double-tapping a tab, as a row of Tune this app. */
 function OpensOn() {
   const t = useNT()
+  const tt = useT()
   const id = useId()
   const dv = useDefaultView<TabId>('tab', 'all', { views: TABS })
   return (
     <label htmlFor={id} className="relative flex w-full min-h-[52px] items-center gap-3 px-4">
       <span className="flex-1 text-[16px]">{t('app.opens_on')}</span>
-      <span className="text-[15px] text-slate-500 dark:text-slate-400">{TAB_LABEL[dv.defaultView]}</span>
+      <span className="text-[15px] text-slate-500 dark:text-slate-400">{tt(TAB_LABEL[dv.defaultView])}</span>
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M9 5l7 7-7 7" />
       </svg>
@@ -59,7 +61,7 @@ function OpensOn() {
         className="absolute inset-0 h-full w-full opacity-0"
       >
         {TABS.map((v) => (
-          <option key={v} value={v}>{TAB_LABEL[v]}</option>
+          <option key={v} value={v}>{tt(TAB_LABEL[v])}</option>
         ))}
       </select>
     </label>
@@ -69,6 +71,7 @@ function OpensOn() {
 /** Tune this app ▸ Tab order: the bar's hold and drag, as a list with grips and arrows. */
 function TabOrder() {
   const t = useNT()
+  const tt = useT()
   const order = useTabOrder((s) => s.order)
   const setOrder = useTabOrder((s) => s.setOrder)
   return (
@@ -76,7 +79,7 @@ function TabOrder() {
       <TabOrderList
         order={order}
         onChange={setOrder}
-        label={(tab) => TAB_LABEL[tab]}
+        label={(tab) => tt(TAB_LABEL[tab])}
         // The SDK's line ends "Tune this app stays last", and Tune is not on
         // this bar (it is in ⋯), so this app says the rest of it.
         note={t('app.tab_order_note')}

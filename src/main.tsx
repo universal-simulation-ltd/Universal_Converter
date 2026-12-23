@@ -6,6 +6,7 @@ import { UniversalProvider, installBoxStyles, installButtonStyles, installTabSty
 import { Capacitor } from '@capacitor/core'
 import type { ProductCode } from '@unisim/sdk'
 import App from './App'
+import { I18nRoot } from './i18n'
 import { PHONE } from './native/shell'
 import { useConverterStore } from './stores/converterStore'
 import './index.css'
@@ -65,7 +66,9 @@ const universalConfig = {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <UniversalProvider config={universalConfig}>
-      <App />
+      <I18nRoot>
+        <App />
+      </I18nRoot>
     </UniversalProvider>
   </React.StrictMode>
 )

@@ -58,7 +58,7 @@ Manche Dateien lassen sich hier gar nicht umwandeln, meist weil ihr Lesen ein ga
     group: 'So funktioniert es',
     title: 'Was Universal Converter umwandeln kann',
     summary: 'Die Registerkarten, die Formate, die sie annehmen, und was sie erzeugen.',
-    body: `Universal Converter hat fünf Registerkarten. **All** (alles) nimmt alles an und sortiert jede Datei für Sie auf die passende Registerkarte. Die anderen vier kümmern sich jeweils um eine Dateiart.
+    body: `Universal Converter hat fünf Registerkarten. **Alles** nimmt alles an und sortiert jede Datei für Sie auf die passende Registerkarte. Die anderen vier kümmern sich jeweils um eine Dateiart.
 
 ## Audio
 
@@ -67,7 +67,7 @@ Manche Dateien lassen sich hier gar nicht umwandeln, meist weil ihr Lesen ein ga
 - Sie können kürzen, die Abtastrate ändern, auf Mono umstellen und die Lautstärke angleichen. Angaben wie Titel und Interpret lassen sich in MP3- und Opus-Dateien übernehmen.
 - Ziehen Sie ein Video hierher, um nur seinen Ton zu erhalten.
 
-## Images (Bilder)
+## Bilder
 
 - **Eingabe:** PNG, JPEG, HEIC und HEIF vom iPhone, WebP, GIF, BMP, AVIF und SVG.
 - **Ausgabe:** WebP, JPEG, PNG, AVIF, sofern Ihr Browser es schreiben kann, und GIF.
@@ -80,7 +80,7 @@ Manche Dateien lassen sich hier gar nicht umwandeln, meist weil ihr Lesen ein ga
 - Sie können kürzen, die Größe ändern und die Qualität einstellen. Ein Schnitt beginnt am nächstgelegenen Schlüsselbild, einem vollständigen Bild, von dem die umliegenden Einzelbilder abhängen; er kann also etwas vor der gewählten Stelle anfangen.
 - Die MP4-Ausgabe braucht einen Browser mit eingebautem H.264-Video-Encoder, etwa Chrome, Edge oder Safari ab 16.4.
 
-## Files (Dokumente)
+## Dateien
 
 - **Eingabe:** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV und JSON.
 - **Ausgabe:** PDF, reiner Text, HTML und Markdown. CSV und JSON werden nur angeboten, wenn die Datei bereits Zeilen und Spalten hat, etwa eine CSV- oder JSON-Datei.
@@ -89,16 +89,16 @@ Manche Dateien lassen sich hier gar nicht umwandeln, meist weil ihr Lesen ein ga
 
 Manche Aufgaben machen aus einer Dateiart eine andere, und jede sagt vorher, was sie dafür aufgibt:
 
-- **Save as one PDF.** Jedes Bild in der Warteschlange wird zu einer Seite. Transparenz wird weiß gefüllt, und es gibt keinen markierbaren Text.
-- **Save the sound only.** Holt die Tonspur aus einem Video, als MP3, M4A oder WAV.
-- **Join into one PDF.** Alle Dokumente der Warteschlange in einer Datei, jedes auf einer neuen Seite beginnend.`,
+- **Als ein PDF speichern.** Jedes Bild in der Warteschlange wird zu einer Seite. Transparenz wird weiß gefüllt, und es gibt keinen markierbaren Text.
+- **Nur den Ton speichern.** Holt die Tonspur aus einem Video, als MP3, M4A oder WAV.
+- **Zu einem PDF zusammenfügen.** Alle Dokumente der Warteschlange in einer Datei, jedes auf einer neuen Seite beginnend.`,
   },
   {
     id: 'converting-documents',
     group: 'So funktioniert es',
     title: 'Dokumente umwandeln',
     summary: 'Was aus Word und anderen Dateien übernommen wird und was nicht.',
-    body: `Die Registerkarte Files liest ein Dokument, ermittelt seinen Aufbau und schreibt diesen Aufbau dann im gewünschten Format neu. Sie fotografiert nicht jede Seite ab. Deshalb enthält das Ergebnis echten, markierbaren Text, sieht aber auch nicht genau wie das Original aus.
+    body: `Die Registerkarte Dateien liest ein Dokument, ermittelt seinen Aufbau und schreibt diesen Aufbau dann im gewünschten Format neu. Sie fotografiert nicht jede Seite ab. Deshalb enthält das Ergebnis echten, markierbaren Text, sieht aber auch nicht genau wie das Original aus.
 
 ## Was übernommen wird
 
@@ -129,7 +129,7 @@ PDFs werden mit Standardschriften geschrieben, die jeder PDF-Reader bereits kenn
 - Speichern Sie eine Tabelle zuerst als CSV und wandeln Sie diese um.
 - Exportieren Sie eine Präsentation aus dem Programm, mit dem sie erstellt wurde, als PDF.
 - Zum Bearbeiten, Aufteilen oder Unterschreiben eines PDFs verwenden Sie Universal PDF. Diese App schreibt PDFs, liest sie aber nicht.
-- Legen Sie mehrere Dokumente in die Warteschlange und nutzen Sie **Join into one PDF**, um sie zu einer Datei zusammenzufügen.`,
+- Legen Sie mehrere Dokumente in die Warteschlange und nutzen Sie **Zu einem PDF zusammenfügen**, um sie zu einer Datei zusammenzufügen.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ PDFs werden mit Standardschriften geschrieben, die jeder PDF-Reader bereits kenn
 
 ## Einen Ordner hinzufügen
 
-1. Ziehen Sie den Ordner auf den Kreis. Am Computer können Sie auch **or choose a folder** (oder einen Ordner wählen) unter dem Kreis verwenden. Auf Telefonen lassen sich nur einzelne Dateien auswählen, dort erscheint diese Option daher nicht.
+1. Ziehen Sie den Ordner auf den Kreis. Am Computer können Sie auch **oder einen Ordner wählen** unter dem Kreis verwenden. Auf Telefonen lassen sich nur einzelne Dateien auswählen, dort erscheint diese Option daher nicht.
 2. Die App durchsucht den Ordner mit allen Unterordnern und sortiert jede Datei auf die passende Registerkarte: Bilder, Audio, Video oder Dokumente.
 3. Wählen Sie auf jeder Registerkarte Ihre Einstellungen und wandeln Sie wie gewohnt um.
 

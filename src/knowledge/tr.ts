@@ -58,16 +58,16 @@ Bazı dosyalar burada hiç dönüştürülemez; genellikle bunları okumak çok 
     group: 'Nasıl çalışır',
     title: 'Universal Converter neleri dönüştürebilir',
     summary: 'Sekmeler, kabul ettikleri biçimler ve ürettikleri.',
-    body: `Universal Converter'ın beş sekmesi vardır. **All** (tümü) her şeyi kabul eder ve her dosyayı sizin yerinize doğru sekmeye yerleştirir. Diğer dördü ise her biri bir dosya türüyle ilgilenir.
+    body: `Universal Converter'ın beş sekmesi vardır. **Tümü** her şeyi kabul eder ve her dosyayı sizin yerinize doğru sekmeye yerleştirir. Diğer dördü ise her biri bir dosya türüyle ilgilenir.
 
-## Audio (ses)
+## Ses
 
 - **Girdi:** WAV, MP3, M4A ve AAC, FLAC, OGG, Opus, AIFF ve WebM ses.
 - **Çıktı:** MP3, M4A, Opus, FLAC, WAV ve AIFF. M4A ve Opus, tarayıcınızın desteğine bağlıdır.
 - Kırpabilir, örnekleme hızını değiştirebilir, mono'ya çevirebilir ve ses düzeyini eşitleyebilirsiniz. Başlık ve sanatçı gibi bilgiler MP3 ve Opus dosyalarına kopyalanabilir.
 - Yalnızca sesini almak için bir videoyu buraya bırakın.
 
-## Images (resimler)
+## Resimler
 
 - **Girdi:** PNG, JPEG, iPhone'dan HEIC ve HEIF, WebP, GIF, BMP, AVIF ve SVG.
 - **Çıktı:** WebP, JPEG, PNG, tarayıcınız yazabiliyorsa AVIF ve GIF.
@@ -80,7 +80,7 @@ Bazı dosyalar burada hiç dönüştürülemez; genellikle bunları okumak çok 
 - Kırpabilir, boyutlandırabilir ve kaliteyi ayarlayabilirsiniz. Kırpmalar en yakın anahtar kareden başlar; anahtar kare, çevresindeki karelerin dayandığı tam bir görüntüdür. Bu yüzden bir kesim, seçtiğiniz noktadan biraz önce başlayabilir.
 - MP4 çıktısı için Chrome, Edge ya da Safari 16.4 ve sonrası gibi yerleşik H.264 video kodlayıcısı olan bir tarayıcı gerekir.
 
-## Files (belgeler)
+## Dosyalar
 
 - **Girdi:** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV ve JSON.
 - **Çıktı:** PDF, düz metin, HTML ve Markdown. CSV ve JSON yalnızca dosyada zaten satır ve sütunlar olduğunda, örneğin bir CSV veya JSON dosyasında sunulur.
@@ -89,16 +89,16 @@ Bazı dosyalar burada hiç dönüştürülemez; genellikle bunları okumak çok 
 
 Bazı işler bir dosya türünü başka bir türe dönüştürür ve her biri başlamadan önce neyden vazgeçtiğini söyler:
 
-- **Save as one PDF.** Kuyruktaki her resim bir sayfa olur. Saydamlık beyazla doldurulur ve seçilebilir metin olmaz.
-- **Save the sound only.** Bir videonun ses izini MP3, M4A veya WAV olarak çıkarır.
-- **Join into one PDF.** Kuyruktaki tüm belgeler, her biri yeni bir sayfada başlayacak şekilde tek dosyada.`,
+- **Tek PDF olarak kaydet.** Kuyruktaki her resim bir sayfa olur. Saydamlık beyazla doldurulur ve seçilebilir metin olmaz.
+- **Yalnızca sesi kaydet.** Bir videonun ses izini MP3, M4A veya WAV olarak çıkarır.
+- **Tek PDF’de birleştir.** Kuyruktaki tüm belgeler, her biri yeni bir sayfada başlayacak şekilde tek dosyada.`,
   },
   {
     id: 'converting-documents',
     group: 'Nasıl çalışır',
     title: 'Belgeleri dönüştürme',
     summary: "Word'den ve diğer dosyalardan neyin aktarıldığı, neyin aktarılmadığı.",
-    body: `Files sekmesi bir belgeyi okur, yapısını çıkarır ve bu yapıyı seçtiğiniz biçimde yeniden yazar. Her sayfanın fotoğrafını çekmez. Sonuçta gerçek, seçilebilir metin olmasının nedeni budur; ancak orijinalle birebir aynı görünmemesinin nedeni de budur.
+    body: `Dosyalar sekmesi bir belgeyi okur, yapısını çıkarır ve bu yapıyı seçtiğiniz biçimde yeniden yazar. Her sayfanın fotoğrafını çekmez. Sonuçta gerçek, seçilebilir metin olmasının nedeni budur; ancak orijinalle birebir aynı görünmemesinin nedeni de budur.
 
 ## Aktarılanlar
 
@@ -129,7 +129,7 @@ PDF'ler, her PDF okuyucusunda zaten bulunan standart yazı tipleriyle yazılır.
 - Bir elektronik tabloyu önce CSV olarak kaydedin ve onu dönüştürün.
 - Bir sunuyu, onu oluşturan programdan PDF olarak dışa aktarın.
 - Bir PDF'yi düzenlemek, bölmek veya imzalamak için Universal PDF'yi kullanın. Bu uygulama PDF yazar ama okumaz.
-- Birkaç belgeyi kuyruğa ekleyin ve tek bir dosyada birleştirmek için **Join into one PDF** seçeneğini kullanın.`,
+- Birkaç belgeyi kuyruğa ekleyin ve tek bir dosyada birleştirmek için **Tek PDF’de birleştir** seçeneğini kullanın.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ PDF'ler, her PDF okuyucusunda zaten bulunan standart yazı tipleriyle yazılır.
 
 ## Klasör ekleme
 
-1. Klasörü dairenin üzerine sürükleyin. Bilgisayarda dairenin altındaki **or choose a folder** (ya da bir klasör seçin) seçeneğini de kullanabilirsiniz. Telefonlar yalnızca tek tek dosya seçmeye izin verdiği için bu seçenek orada görünmez.
+1. Klasörü dairenin üzerine sürükleyin. Bilgisayarda dairenin altındaki **veya klasör seçin** seçeneğini de kullanabilirsiniz. Telefonlar yalnızca tek tek dosya seçmeye izin verdiği için bu seçenek orada görünmez.
 2. Uygulama klasörün ve tüm alt klasörlerin içine bakar ve her dosyayı doğru sekmeye yerleştirir: resimler, ses, video veya belgeler.
 3. Her sekmede ayarlarınızı seçin ve her zamanki gibi dönüştürün.
 

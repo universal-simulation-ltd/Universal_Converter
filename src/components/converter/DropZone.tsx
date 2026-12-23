@@ -1,4 +1,5 @@
 import { DropAnywhere, DropRing, useFileDrop } from '@unisim/sdk'
+import { useT } from '../../i18n'
 import { ConvertWatermark } from './DropWatermarks'
 import ChooseFolder from './ChooseFolder'
 
@@ -43,10 +44,11 @@ interface Props {
  * time), so exactly one owns the page.
  */
 export default function DropZone({ onFiles, accept, title, formatsLine }: Props) {
+  const t = useT()
   const drop = useFileDrop({
     onFiles,
     accept,
-    label: `${title} — click to browse`,
+    label: t('drop.zone_label', { title }),
     pageWide: true,
     folders: true,
   })
@@ -61,7 +63,7 @@ export default function DropZone({ onFiles, accept, title, formatsLine }: Props)
         <DropRing size="100%" over={drop.over} motion="idle" watermark={<ConvertWatermark />}>
           <UploadGlyph over={drop.over} />
           <span className="text-[15px] font-bold leading-tight text-slate-900 dark:text-slate-100">{title}</span>
-          <span className="mt-1 text-[11px] text-slate-400">or click to browse</span>
+          <span className="mt-1 text-[11px] text-slate-400">{t('drop.browse')}</span>
         </DropRing>
       </div>
 
@@ -75,7 +77,7 @@ export default function DropZone({ onFiles, accept, title, formatsLine }: Props)
         {formatsLine}
       </p>
 
-      <DropAnywhere show={drop.pageOver} hint={formatsLine} />
+      <DropAnywhere show={drop.pageOver} title={t('drop.anywhere')} hint={formatsLine} />
     </div>
   )
 }

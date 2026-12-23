@@ -1,4 +1,5 @@
 import { DropAnywhere, DropRing, useFileDrop, ValueChip, buttonClass } from '@unisim/sdk'
+import { useT } from '../../i18n'
 import { DROP_COPY } from '../../lib/formats'
 import { canPickSaveLocation } from '../../lib/download'
 import { formatBytes } from '../../lib/humanise'
@@ -55,6 +56,7 @@ function StudioCircle({ kind }: { kind: MediaKind }) {
   const running = useConverterStore((s) => s.running)
   const addDropped = useConverterStore((s) => s.addDropped)
   const copy = DROP_COPY[kind]
+  const tr = useT()
 
   const t = kindTotals(items, kind)
 
@@ -105,7 +107,7 @@ function StudioCircle({ kind }: { kind: MediaKind }) {
       </div>
 
       {/* From `pageOver`, not `over`: on the ring itself the ring answers. */}
-      <DropAnywhere show={drop.pageOver} hint="Adds to the queue" />
+      <DropAnywhere show={drop.pageOver} title={tr('drop.anywhere')} hint={tr('drop.adds')} />
     </div>
   )
 }
@@ -113,6 +115,7 @@ function StudioCircle({ kind }: { kind: MediaKind }) {
 function QueueCentre({ kind }: { kind: MediaKind }) {
   const items = useConverterStore((s) => s.items)
   const running = useConverterStore((s) => s.running)
+  const tr = useT()
   const t = kindTotals(items, kind)
   const finished = t.done > 0 && t.pending === 0 && !running
 
@@ -120,11 +123,11 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
     return (
       <>
         <span className="text-[30px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">
-          {Math.round(t.progress * 100)}%
+          {tr.pct(Math.round(t.progress * 100))}
         </span>
-        <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">Converting…</span>
+        <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">{tr('actions.converting')}</span>
         <span className="text-[11px] tabular-nums text-slate-400">
-          {t.done} of {t.eligible} done
+          {tr('actions.done_of', { done: tr.num(t.done), total: tr.num(t.eligible) })}
         </span>
       </>
     )
@@ -135,7 +138,7 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
       <>
         <span className="text-[30px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{t.done}</span>
         <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
-          file{t.done === 1 ? '' : 's'} converted
+          {tr.plural('actions.converted', t.done)}
         </span>
         {/* The before and after, not a percentage: a conversion that GREW the
             file is an ordinary outcome here — a JPEG asked for as a PNG is
@@ -144,7 +147,7 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
         <span className="text-[11px] tabular-nums text-slate-400">
           {formatBytes(t.bytesInDone)} → {formatBytes(t.bytesOutDone)}
         </span>
-        <span className="mt-1.5 text-[10.5px] text-slate-400 max-sm:hidden">drop more, or download below</span>
+        <span className="mt-1.5 text-[10.5px] text-slate-400 max-sm:hidden">{tr('actions.more_or_download')}</span>
       </>
     )
   }
@@ -153,14 +156,14 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
     <>
       <span className="text-[28px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{t.eligible}</span>
       <span className="mt-1 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
-        file{t.eligible === 1 ? '' : 's'} ready
+        {tr.plural('actions.ready', t.eligible)}
       </span>
       <span className="text-[11px] tabular-nums text-slate-400">{formatBytes(t.bytesIn)}</span>
       {/* The tail names the thing to do next, and there is no Convert button
           under the ring when nothing on the tab can be converted. */}
       {/* Not in the smaller ring a phone gets: it doesn't fit inside it. */}
       <span className="mt-1.5 text-[10.5px] text-slate-400 max-sm:hidden">
-        {t.eligible === 0 ? 'drop more to get started' : 'drop more, or press Convert'}
+        {t.eligible === 0 ? tr('actions.more_to_start') : tr('actions.more_or_convert')}
       </span>
     </>
   )
@@ -193,6 +196,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
   const saveItemAs = useConverterStore((s) => s.saveItemAs)
   const downloadEverything = useConverterStore((s) => s.downloadEverything)
 
+  const tr = useT()
   const t = kindTotals(items, kind)
   // Every row on the tab is one this app can't open, so there is nothing to
   // act on — the ring stays, the buttons go.
@@ -213,10 +217,8 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
   // finished this button is GONE rather than relabelled — see the render below
   // for why. `allDone` therefore never reaches this expression.
   const convertLabel = running
-    ? 'Converting…'
-    : t.pending === 1
-      ? 'Convert and save 1 file'
-      : `Convert ${t.pending} files`
+    ? tr('actions.converting')
+    : tr.plural('actions.convert', t.pending)
 
   // Did the one file save itself already? `convertAll` downloads a single
   // result the moment it is ready, so on that path the file is on disk before
@@ -246,10 +248,10 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
     t.done === 1
       ? autoSaved
         ? canPickSaveLocation()
-          ? 'Open save dialog…'
-          : 'Save another copy'
-        : 'Download the converted file'
-      : `Download all ${t.done} files as a ZIP`
+          ? tr('actions.open_dialog')
+          : tr('actions.save_copy')
+        : tr.plural('actions.download', 1)
+      : tr.plural('actions.download', t.done)
 
   // The one finished row, for the dialog path — `downloadAll` saves to the
   // downloads folder and is still right for the ZIP and for the first save.
@@ -280,7 +282,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
               count, and printing it twice in one card is the sort of thing that
               makes two numbers look like two different measurements. */}
           <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">
-            {t.done === 0 ? 'Ready to convert' : allDone ? 'Ready to download' : `${t.done} ready so far`}
+            {t.done === 0 ? tr('actions.ready_convert') : allDone ? tr('actions.ready_download') : tr.plural('actions.ready_so_far', t.done)}
           </span>
         </div>
       )}
@@ -290,9 +292,9 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
 
         {nothingToDo ? (
           <p className="text-center text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-            Nothing in the list can be converted here — each row says why. Drop something else, or
-            use <span className="font-semibold text-slate-700 dark:text-slate-300">Add more files</span> beside the
-            list.
+            {tr.rich('actions.nothing', {
+              b: <span className="font-semibold text-slate-700 dark:text-slate-300">{tr('queue.add_more')}</span>,
+            })}
           </p>
         ) : (
           <>
@@ -302,7 +304,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
               // The tab stays neutral; the chip beside the size carries the
               // green or amber.
               <div className="u-box u-box--key mt-2 bg-white/70 px-3 pb-2.5 pt-5 dark:bg-slate-950/40">
-                <span className="u-box__key">{allDone ? 'New size' : 'So far'}</span>
+                <span className="u-box__key">{allDone ? tr('actions.new_size') : tr('actions.so_far')}</span>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[26px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">
                     {formatBytes(t.bytesOutDone)}
@@ -313,25 +315,26 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
                       rows flag it — a surprise worth naming, not a failure. */}
                   {saved >= 1 && (
                     <ValueChip size="sm" tone="good">
-                      −{saved}%
+                      −{tr.pct(saved)}
                     </ValueChip>
                   )}
                   {saved <= -1 && (
                     <ValueChip size="sm" tone="warn">
-                      +{-saved}%
+                      +{tr.pct(-saved)}
                     </ValueChip>
                   )}
                 </div>
                 <div className="mt-1.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
                   {saved >= 1 || saved <= -1 ? (
-                    <>
-                      was{' '}
-                      <span className="tabular-nums line-through decoration-slate-400">
-                        {formatBytes(t.bytesInDone)}
-                      </span>
-                    </>
+                    tr.rich('actions.was', {
+                      size: (
+                        <span className="tabular-nums line-through decoration-slate-400">
+                          {formatBytes(t.bytesInDone)}
+                        </span>
+                      ),
+                    })
                   ) : (
-                    'about the same size as before'
+                    tr('actions.same_size')
                   )}
                 </div>
               </div>
@@ -351,7 +354,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
                     first place. */}
                 {autoSaved && (
                   <p className="text-center text-[11.5px] font-semibold text-[#166534] dark:text-emerald-400">
-                    Saved to your downloads.
+                    {tr('actions.saved')}
                   </p>
                 )}
                 <button
@@ -371,7 +374,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
                     onClick={() => void downloadEverything()}
                     className={secondary}
                   >
-                    Download all {doneEverywhere} from every tab as one ZIP
+                    {tr.plural('actions.every_tab', doneEverywhere)}
                   </button>
                 )}
                 {/* ⚠️ "Convert again" is GONE (James, 2026-08-31), and only
@@ -408,7 +411,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
             )}
 
             <p className="text-center text-[10.5px] text-slate-500 dark:text-slate-400">
-              Converted files are saved straight to your downloads. Nothing is uploaded.
+              {tr('actions.footnote')}
             </p>
           </>
         )}

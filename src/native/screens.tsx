@@ -456,7 +456,7 @@ function AboutPage({ app, onBack }: { app: PhoneAppInfo; onBack: () => void }) {
         {repo && (
           <section className={section}>
             <h3 className={heading}>{t('sdk:about.open_source')}</h3>
-            <p>{t('sdk:about.open_source_body', { licence: 'MIT' })}</p>
+            <p>{t('sdk:about.open_source_body', { licence: 'AGPL-3.0' })}</p>
             <p className="flex flex-wrap gap-x-4 gap-y-1">
               <a href={repo} target="_blank" rel="noopener noreferrer" className={link}>{t('sdk:about.view_source')}</a>
               <a href={`${repo.replace(/\/+$/, '')}/issues`} target="_blank" rel="noopener noreferrer" className={link}>{t('sdk:about.report_problem')}</a>

@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 import { HEADER_BOS, HEADER_EOS, buildPage, opusHead, opusTags } from './ogg'
 
 // Opus encoding with **no library at all**: the browser's own WebCodecs
@@ -57,10 +58,10 @@ export async function encodeOpus(
   comments: string[] = [],
 ): Promise<Blob> {
   if (sampleRate !== OPUS_SAMPLE_RATE) {
-    throw new Error(`Opus needs 48 kHz audio — got ${sampleRate}`)
+    throw new Error(getT()('msg.opus_rate', { rate: sampleRate }))
   }
   if (!(await opusSupported())) {
-    throw new Error('This browser can’t encode Opus — try MP3, WAV or AIFF')
+    throw new Error(getT()('msg.opus_browser'))
   }
 
   const numberOfChannels = Math.min(2, channels.length)
@@ -129,7 +130,7 @@ export async function encodeOpus(
   if (encoderError) throw encoderError
   await encoder.flush()
   encoder.close()
-  if (packets.length === 0) throw new Error('The Opus encoder returned nothing')
+  if (packets.length === 0) throw new Error(getT()('msg.opus_nothing'))
 
   onProgress(0.95)
   const blob = mux(packets, numberOfChannels, sampleRate, totalFrames, comments)

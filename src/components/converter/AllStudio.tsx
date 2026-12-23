@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { DropAnywhere, DropRing, useFileDrop, buttonClass } from '@unisim/sdk'
+import { useT } from '../../i18n'
 import { CONTAINER } from '../../lib/layout'
 import { ALL_ACCEPT } from '../../lib/formats'
 import { KINDS, useConverterStore } from '../../stores/converterStore'
@@ -46,6 +47,7 @@ import type { DropOutcome } from '../../stores/converterStore'
  * landing page goes through exactly the same code path as one dropped here.
  */
 export default function AllStudio() {
+  const t = useT()
   const addDropped = useConverterStore((s) => s.addDropped)
   const items = useConverterStore((s) => s.items)
   const [outcome, setOutcome] = useState<DropOutcome>({ rejected: [], skipped: 0 })
@@ -58,7 +60,7 @@ export default function AllStudio() {
   const drop = useFileDrop({
     onFiles,
     accept: ALL_ACCEPT,
-    label: 'Drop any file here, or click to browse',
+    label: t('drop.any_label'),
     pageWide: true,
     folders: true,
   })
@@ -101,8 +103,7 @@ export default function AllStudio() {
           <ChooseFolder drop={drop} />
 
           <p className="max-w-sm text-center text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-            Everything happens on your device. Nothing is uploaded, so there is no size limit and
-            no queue to wait in.
+            {t('all.device')}
           </p>
         </div>
 
@@ -111,23 +112,24 @@ export default function AllStudio() {
 
       {/* Drawn from `pageOver`, not `over`: over the ring itself the ring is
           already saying it. */}
-      <DropAnywhere show={drop.pageOver} hint="Pictures, audio, video and documents — each finds its own tab" />
+      <DropAnywhere show={drop.pageOver} title={t('drop.anywhere')} hint={t('drop.any_hint')} />
     </div>
   )
 }
 
 function SortedCentre({ waiting, total }: { waiting: Record<MediaKind, number>; total: number }) {
+  const t = useT()
   const tabs = KINDS.filter((k) => waiting[k] > 0).length
   return (
     <>
       <span className="text-[34px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{total}</span>
       <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
-        file{total === 1 ? '' : 's'} sorted
+        {t.plural('all.sorted', total)}
       </span>
       <span className="text-[11px] tabular-nums text-slate-400">
-        onto {tabs} tab{tabs === 1 ? '' : 's'}
+        {t.plural('all.onto', tabs)}
       </span>
-      <span className="mt-1.5 text-[10.5px] text-slate-400">drop more, or pick a tab</span>
+      <span className="mt-1.5 text-[10.5px] text-slate-400">{t('all.more')}</span>
     </>
   )
 }
@@ -149,6 +151,7 @@ function SortingColumn({
   tabsUsed: readonly MediaKind[]
   outcome: DropOutcome
 }) {
+  const t = useT()
   const setTab = useConverterStore((s) => s.setTab)
   const { rejected } = outcome
 
@@ -156,14 +159,14 @@ function SortingColumn({
     <div className="flex flex-col gap-4">
       <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">Where everything went</span>
+          <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">{t('all.where')}</span>
         </div>
 
         <div className="flex flex-col gap-3 p-4">
           <p className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
             {tabsUsed.length === 1
-              ? 'Everything went to one tab — its settings are waiting there.'
-              : 'Each kind has its own settings, so pick a tab to carry on.'}
+              ? t('all.one_tab')
+              : t('all.many_tabs')}
           </p>
           <div className="flex flex-col gap-2">
             {KINDS.map((kind) =>
@@ -182,9 +185,9 @@ function SortingColumn({
                 >
                   <span>
                     <span className="block text-[12.5px] font-bold text-slate-900 dark:text-slate-100">
-                      {waiting[kind]} {NOUN[kind]}{waiting[kind] === 1 ? '' : 's'}
+                      {t.plural(`all.${kind}`, waiting[kind])}
                     </span>
-                    <span className="block text-[11px] text-slate-500 dark:text-slate-400">{TAB_NAME[kind]} tab</span>
+                    <span className="block text-[11px] text-slate-500 dark:text-slate-400">{t(`all.${kind}_tab`)}</span>
                   </span>
                   <span aria-hidden className="text-slate-400">→</span>
                 </button>
@@ -197,8 +200,10 @@ function SortingColumn({
             // you go and work out which three, and the whole point of a mixed
             // drop is that you were not looking closely in the first place.
             <p className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
-              <span className="font-semibold">Not converted:</span> {rejected.join(', ')} — not a
-              picture, a sound, a video or a document this can read.
+              {t.rich('drop.rejected', {
+                b: <span className="font-semibold">{t('drop.rejected_b')}</span>,
+                files: rejected.join(', '),
+              })}
             </p>
           )}
           <SkippedNote skipped={outcome.skipped} />
@@ -216,6 +221,7 @@ function SortingColumn({
  * the one place that gathers them up (James, 2026-09-27).
  */
 function DownloadEverything() {
+  const t = useT()
   const items = useConverterStore((s) => s.items)
   const running = useConverterStore((s) => s.running)
   const downloadEverything = useConverterStore((s) => s.downloadEverything)
@@ -228,14 +234,7 @@ function DownloadEverything() {
       onClick={() => void downloadEverything()}
       className={`${buttonClass('primary')} w-full`}
     >
-      {done === 1 ? 'Download the converted file' : `Download all ${done} converted files as one ZIP`}
+      {t.plural('all.download', done)}
     </button>
   )
-}
-
-const NOUN: Record<MediaKind, string> = {
-  audio: 'sound file', image: 'picture', video: 'video', document: 'document',
-}
-const TAB_NAME: Record<MediaKind, string> = {
-  audio: 'Audio', image: 'Images', video: 'Video', document: 'Files',
 }

@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 import { encodeAiff } from './aiff'
 import { audioFormatMeta } from './formats'
 import { withExtension } from './humanise'
@@ -16,7 +17,7 @@ import { encodeWav } from './wav'
  */
 export class EngineUnavailableError extends Error {
   constructor(format: string) {
-    super(`${format.toUpperCase()} output needs the ffmpeg engine, which isn’t available yet`)
+    super(getT()('msg.engine', { format: format.toUpperCase() }))
     this.name = 'EngineUnavailableError'
   }
 }
@@ -116,7 +117,7 @@ export async function convertAudio(
 /** The browser found no audio it could read in the file. */
 export class AudioDecodeError extends Error {
   constructor() {
-    super('This file couldn’t be decoded — it may be corrupt or use a codec this browser can’t read')
+    super(getT()('msg.audio_decode'))
     this.name = 'AudioDecodeError'
   }
 }

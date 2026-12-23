@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Universal Converter";
+"NSCameraUsageDescription" = "Universal Converter kamerayı yalnızca dönüştürmek üzere fotoğraf çekmeyi seçerseniz kullanır. Dönüştürme cihazınızda yapılır ve hiçbir şey yüklenmez.";
+"NSPhotoLibraryAddUsageDescription" = "Universal Converter, siz seçtiğinizde dönüştürülen dosyaları fotoğraf arşivinize kaydeder.";

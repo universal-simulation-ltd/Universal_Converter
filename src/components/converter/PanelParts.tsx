@@ -1,15 +1,33 @@
 import { createContext, useContext, useId, useState, type ReactNode } from 'react'
 import { ChipToggle } from '@unisim/sdk'
+import { useT, type Translator } from '../../i18n'
 
 // The settings-panel vocabulary, shared by the audio and image studios so the
 // two tabs are the same instrument with different strings.
 
+/** One choice in a settings table: a label that is the same everywhere, or one read from the language. */
+export interface Choice<T> {
+  value: T
+  label: string | ((t: Translator) => string)
+}
+
+/** The table's rows as the controls take them, in the language on screen. */
+export function choices<T>(t: Translator, rows: readonly Choice<T>[]): { value: T; label: string }[] {
+  return rows.map((o) => ({ value: o.value, label: typeof o.label === 'string' ? o.label : o.label(t) }))
+}
+
+/** The label of one value, for a closed section's summary. */
+export function choiceLabel<T>(t: Translator, rows: readonly Choice<T>[], value: T): string {
+  return choices(t, rows).find((o) => o.value === value)?.label ?? ''
+}
+
 export function Panel({ children }: { children: ReactNode }) {
+  const t = useT()
   return (
     <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
       <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-        <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">Output</span>
-        <span className="ml-auto font-mono text-[11px] text-slate-400">applies to all</span>
+        <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">{t('panel.title')}</span>
+        <span className="ml-auto font-mono text-[11px] text-slate-400">{t('panel.applies')}</span>
       </div>
       <div className="flex flex-col gap-4 p-4">{children}</div>
     </div>

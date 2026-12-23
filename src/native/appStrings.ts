@@ -61,7 +61,7 @@ export const APP_STRINGS: Dict = {
     tab_order_note: 'Trascina le maniglie o usa le frecce. Nella barra delle schede, tieni premuta una scheda e trascinala.',
   },
   de: {
-    what_it_does: 'Wandelt Bilder, Audio, Videos und Dokumente in das Format um, das Sie brauchen, direkt auf Ihrem Handy. Nichts wird hochgeladen.',
+    what_it_does: 'Wandelt Bilder, Audio, Videos und Dokumente in das Format um, das du brauchst, direkt auf deinem Handy. Nichts wird hochgeladen.',
     clear_queue: 'Warteschlange leeren',
     opens_on: 'Öffnet mit',
     swipe_remove: 'Entfernen',
@@ -72,7 +72,7 @@ export const APP_STRINGS: Dict = {
     select_done: 'Fertig',
     noun_one: 'Datei',
     noun_other: 'Dateien',
-    tab_order_note: 'Ziehen Sie an den Griffen oder nutzen Sie die Pfeile. In der Tab-Leiste einen Tab gedrückt halten und ziehen.',
+    tab_order_note: 'Zieh an den Griffen oder nutze die Pfeile. Halte in der Tab-Leiste einen Tab gedrückt und zieh ihn.',
   },
   'pt-BR': {
     what_it_does: 'Converte imagens, áudio, vídeo e documentos no formato que você precisa, aqui mesmo no seu celular. Nada é enviado.',

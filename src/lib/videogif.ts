@@ -18,6 +18,7 @@
  * phone does not have is not.
  */
 
+import { getT } from '../i18n/runtime.ts'
 import {
   UnreadableVideoError,
   readMp4,
@@ -78,9 +79,7 @@ export async function convertVideoToGif(
   onProgress: (fraction: number) => void = () => {},
 ): Promise<ConvertedFile> {
   if (typeof VideoDecoder === 'undefined') {
-    throw new Error(
-      'This browser has no WebCodecs video decoder, so a GIF can’t be made here — Chrome and Edge have one',
-    )
+    throw new Error(getT()('msg.gif_no_decoder'))
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer())
@@ -88,15 +87,13 @@ export async function convertVideoToGif(
 
   const track = readMp4(bytes).find((t) => t.kind === 'video')
   if (!track) {
-    throw new UnreadableVideoError('There’s no video track in this file — so there’s no picture to animate')
+    throw new UnreadableVideoError(getT()('msg.gif_no_track'))
   }
   if (!track.description) {
-    throw new UnreadableVideoError(
-      `This video’s codec (${track.codec}) has no configuration record this converter understands — H.264 is what works today`,
-    )
+    throw new UnreadableVideoError(getT()('msg.codec', { codec: track.codec }))
   }
   if (track.samples.length === 0) {
-    throw new UnreadableVideoError('This video’s frame table is empty, so there’s nothing to convert')
+    throw new UnreadableVideoError(getT()('msg.frames_empty'))
   }
 
   const trackSeconds = track.duration / track.timescale
@@ -106,7 +103,7 @@ export async function convertVideoToGif(
 
   const feed = samplesForWindow(track, startUs, endUs)
   if (feed.length === 0) {
-    throw new Error('That trim window doesn’t contain any frames — widen it or check the times')
+    throw new Error(getT()('msg.trim_no_frames'))
   }
 
   const size = targetSize(track.width, track.height, settings.maxEdge)
@@ -130,7 +127,7 @@ export async function convertVideoToGif(
   )
 
   if (times.length === 0) {
-    throw new Error('No frames came out of that clip — the trim window may fall between frames')
+    throw new Error(getT()('msg.gif_between'))
   }
   refuseIfTooBig(times.length, size, settings)
 
@@ -173,7 +170,7 @@ export async function convertVideoToGif(
     writer.addFrame(pending, nominalCs)
     written++
   }
-  if (written === 0) throw new Error('No frames came out of that clip — try widening the trim')
+  if (written === 0) throw new Error(getT()('msg.gif_widen'))
 
   onProgress(1)
   return {
@@ -190,10 +187,7 @@ function refuseIfTooBig(
   const pixels = frames * size.width * size.height
   if (frames <= MAX_FRAMES && pixels <= MAX_PIXELS) return
   const seconds = Math.round(frames / settings.fps)
-  throw new Error(
-    `That’s ${frames} frames at ${size.width}×${size.height} — about ${seconds} seconds, which is more GIF than a browser can build. ` +
-      'Trim it shorter, choose a smaller size, or drop the frame rate.',
-  )
+  throw new Error(getT()('msg.gif_too_big', { frames, size: `${size.width}×${size.height}`, seconds }))
 }
 
 interface PassInput {
@@ -228,7 +222,7 @@ async function eachSampledFrame(
   // hint some browsers keep the canvas on the GPU and pay a full readback each
   // time.
   const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true })
-  if (!ctx) throw new Error('This browser wouldn’t give a 2D canvas to draw the frames on')
+  if (!ctx) throw new Error(getT()('msg.gif_canvas'))
 
   let failure: Error | null = null
   let seen = 0

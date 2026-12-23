@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { useT } from '../../i18n'
 import { AUDIO_FORMATS, audioFormatMeta, audioFormatSupported } from '../../lib/formats'
 import { formatDuration, parseClock } from '../../lib/humanise'
 import { aacSupported } from '@unisim/media'
@@ -6,20 +7,20 @@ import { MP3_BITRATES } from '../../lib/mp3'
 import { useConverterStore } from '../../stores/converterStore'
 import StudioActions from './StudioActions'
 import StudioShell from './StudioShell'
-import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle } from './PanelParts'
+import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle, choiceLabel, choices, type Choice } from './PanelParts'
 import { DEFAULT_AUDIO_SETTINGS, type AudioFormat, type ChannelMode, type SampleRate } from '../../lib/types'
 
-const SAMPLE_RATES: { value: SampleRate; label: string }[] = [
-  { value: 'source', label: 'Keep original' },
+const SAMPLE_RATES: Choice<SampleRate>[] = [
+  { value: 'source', label: (t) => t('audio.rate_keep') },
   { value: 48000, label: '48 kHz' },
-  { value: 44100, label: '44.1 kHz' },
-  { value: 22050, label: '22.05 kHz' },
+  { value: 44100, label: (t) => `${t.dec(44.1, 1)} kHz` },
+  { value: 22050, label: (t) => `${t.dec(22.05, 2)} kHz` },
 ]
 
-const CHANNELS: { value: ChannelMode; label: string }[] = [
-  { value: 'source', label: 'Keep' },
-  { value: 'stereo', label: 'Stereo' },
-  { value: 'mono', label: 'Mono' },
+const CHANNELS: Choice<ChannelMode>[] = [
+  { value: 'source', label: (t) => t('audio.ch_keep') },
+  { value: 'stereo', label: (t) => t('audio.ch_stereo') },
+  { value: 'mono', label: (t) => t('audio.ch_mono') },
 ]
 
 export default function AudioStudio() {
@@ -40,6 +41,7 @@ export default function AudioStudio() {
 }
 
 function AudioPanel() {
+  const t = useT()
   const settings = useConverterStore((s) => s.audio)
   const running = useConverterStore((s) => s.running)
   const update = useConverterStore((s) => s.updateAudio)
@@ -94,17 +96,17 @@ function AudioPanel() {
   if (target.lossy && settings.bitrateKbps !== DEFAULT_AUDIO_SETTINGS.bitrateKbps)
     changed.push(`${settings.bitrateKbps} kbps`)
   if (settings.sampleRate !== 'source')
-    changed.push(SAMPLE_RATES.find((r) => r.value === settings.sampleRate)?.label ?? '')
+    changed.push(choiceLabel(t, SAMPLE_RATES, settings.sampleRate))
   if (settings.channels !== 'source')
-    changed.push(CHANNELS.find((c) => c.value === settings.channels)?.label ?? '')
-  if (settings.normalise) changed.push('Normalised')
-  if (settings.trim.enabled) changed.push('Trimmed')
-  if (!settings.keepTags) changed.push('No tags')
+    changed.push(choiceLabel(t, CHANNELS, settings.channels))
+  if (settings.normalise) changed.push(t('audio.normalised'))
+  if (settings.trim.enabled) changed.push(t('common.trimmed'))
+  if (!settings.keepTags) changed.push(t('audio.no_tags'))
 
   return (
     <>
       <Panel>
-        <Field label="Convert to">
+        <Field label={t('common.convert_to')}>
           <div className="flex flex-wrap gap-1.5">
             {AUDIO_FORMATS.map((f) => (
               <FormatChip
@@ -117,20 +119,19 @@ function AudioPanel() {
                   supported[f.id]
                     ? undefined
                     : f.engine === 'ffmpeg'
-                      ? `${f.label} needs the ffmpeg engine (not wired up yet)`
-                      : `This browser can’t encode ${f.label}`
+                      ? t('audio.ffmpeg_tip', { format: f.label })
+                      : t('audio.cannot_tip', { format: f.label })
                 }
                 onSelect={() => update({ format: f.id })}
               />
             ))}
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">{target.blurb}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t(target.blurb)}</p>
           {!engineReady && (
             <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
               {target.engine === 'ffmpeg'
-                ? `${target.label} needs the ffmpeg engine, which isn’t wired up yet.`
-                : `This browser can’t encode ${target.label}.`}{' '}
-              MP3, WAV and AIFF convert everywhere.
+                ? t('audio.ffmpeg', { format: target.label })
+                : t('audio.cannot', { format: target.label })}
             </p>
           )}
         </Field>
@@ -138,39 +139,39 @@ function AudioPanel() {
         <Divider />
 
         <Collapsible
-          label="Fine-tune"
-          summary={changed.length ? changed.join(' · ') : 'Default settings'}
+          label={t('common.fine_tune')}
+          summary={changed.length ? changed.join(' · ') : t('common.default_settings')}
         >
           {target.lossy && (
-            <Field label="Bitrate">
+            <Field label={t('audio.bitrate')}>
               <Segmented
                 options={MP3_BITRATES.map((b) => ({ value: b, label: `${b}` }))}
                 value={settings.bitrateKbps}
                 disabled={running || !engineReady}
                 onChange={(bitrateKbps) => update({ bitrateKbps })}
                 unavailable={badBitrates}
-                unavailableTitle="This browser’s AAC encoder refuses this bitrate"
+                unavailableTitle={t('audio.bitrate_refused_tip')}
               />
               <p className="text-[10.5px] text-slate-400">
                 {badBitrates.includes(settings.bitrateKbps)
-                  ? 'This browser’s AAC encoder refuses this bitrate — pick another.'
-                  : 'kbps, constant. 192 is transparent for most music; 320 is as good as it gets.'}
+                  ? t('audio.bitrate_refused')
+                  : t('audio.bitrate_hint')}
               </p>
             </Field>
           )}
 
-          <Field label="Sample rate">
+          <Field label={t('audio.sample_rate')}>
             <Select
-              options={SAMPLE_RATES}
+              options={choices(t, SAMPLE_RATES)}
               value={settings.sampleRate}
               disabled={running}
               onChange={(sampleRate) => update({ sampleRate })}
             />
           </Field>
 
-          <Field label="Channels">
+          <Field label={t('audio.channels')}>
             <Segmented
-              options={CHANNELS}
+              options={choices(t, CHANNELS)}
               value={settings.channels}
               disabled={running}
               onChange={(channels) => update({ channels })}
@@ -180,16 +181,16 @@ function AudioPanel() {
           <Divider />
 
           <Toggle
-            label="Normalise loudness"
-            hint="Lift the whole file so its loudest peak sits just under full scale"
+            label={t('audio.normalise')}
+            hint={t('audio.normalise_hint')}
             on={settings.normalise}
             disabled={running}
             onChange={(normalise) => update({ normalise })}
           />
 
           <Toggle
-            label="Trim"
-            hint="Keep only part of each file — same window for the whole queue"
+            label={t('common.trim')}
+            hint={t('common.trim_hint')}
             on={settings.trim.enabled}
             disabled={running}
             onChange={(enabled) => update({ trim: { ...settings.trim, enabled } })}
@@ -198,11 +199,11 @@ function AudioPanel() {
           {settings.trim.enabled && <TrimFields />}
 
           <Toggle
-            label="Keep title, artist &amp; album"
+            label={t('audio.tags')}
             hint={
               settings.format === 'mp3' || settings.format === 'opus'
-                ? 'Read from the original and written into the converted file'
-                : `Read from the original — ${audioFormatMeta(settings.format).label} output can’t carry them yet`
+                ? t('audio.tags_hint')
+                : t('audio.tags_hint_no', { format: audioFormatMeta(settings.format).label })
             }
             on={settings.keepTags}
             disabled={running}
@@ -220,6 +221,7 @@ function AudioPanel() {
 // strict: an unparseable field says so and holds the last good value, rather than
 // silently trimming from zero.
 function TrimFields() {
+  const t = useT()
   const hintId = useId()
   const trim = useConverterStore((s) => s.audio.trim)
   const running = useConverterStore((s) => s.running)
@@ -254,7 +256,7 @@ function TrimFields() {
     <div className="flex flex-col gap-2 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">Start</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">{t('common.trim_start')}</span>
           <input
             value={startText}
             disabled={running}
@@ -269,12 +271,12 @@ function TrimFields() {
           />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">End</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">{t('common.trim_end')}</span>
           <input
             value={endText}
             disabled={running}
             onChange={(e) => commitEnd(e.target.value)}
-            placeholder="end of file"
+            placeholder={t('common.trim_end_placeholder')}
             inputMode="text"
             aria-describedby={hintId}
             aria-invalid={endBad}
@@ -284,8 +286,8 @@ function TrimFields() {
       </div>
       <p id={hintId} className={`text-[10.5px] ${startBad || endBad ? 'text-red-700 dark:text-red-400' : 'text-slate-400'}`}>
         {startBad || endBad
-          ? 'Use mm:ss, h:mm:ss, or a number of seconds.'
-          : 'mm:ss, h:mm:ss or seconds. Leave End blank to run to the end of each file.'}
+          ? t('common.trim_bad')
+          : t('audio.trim_help')}
       </p>
     </div>
   )

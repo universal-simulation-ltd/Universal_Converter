@@ -58,16 +58,16 @@ Alguns arquivos não podem ser convertidos aqui de jeito nenhum, geralmente porq
     group: 'Como funciona',
     title: 'O que o Universal Converter pode converter',
     summary: 'As abas, os formatos que aceitam e o que produzem.',
-    body: `O Universal Converter tem cinco abas. **All** (tudo) aceita qualquer coisa e coloca cada arquivo na aba certa para você. As outras quatro cuidam, cada uma, de um tipo de arquivo.
+    body: `O Universal Converter tem cinco abas. **Tudo** aceita qualquer coisa e coloca cada arquivo na aba certa para você. As outras quatro cuidam, cada uma, de um tipo de arquivo.
 
-## Audio (áudio)
+## Áudio
 
 - **Entrada:** WAV, MP3, M4A e AAC, FLAC, OGG, Opus, AIFF e áudio WebM.
 - **Saída:** MP3, M4A, Opus, FLAC, WAV e AIFF. M4A e Opus dependem do suporte do seu navegador.
 - Você pode cortar, mudar a taxa de amostragem, converter para mono e equalizar o volume. Informações como título e artista podem ser copiadas para arquivos MP3 e Opus.
 - Solte um vídeo aqui para ficar só com o som.
 
-## Images (imagens)
+## Imagens
 
 - **Entrada:** PNG, JPEG, HEIC e HEIF do iPhone, WebP, GIF, BMP, AVIF e SVG.
 - **Saída:** WebP, JPEG, PNG, AVIF quando o navegador consegue gravá-lo, e GIF.
@@ -80,7 +80,7 @@ Alguns arquivos não podem ser convertidos aqui de jeito nenhum, geralmente porq
 - Você pode cortar, redimensionar e ajustar a qualidade. Os cortes começam no quadro-chave mais próximo, uma imagem completa da qual dependem os quadros ao redor, então um corte pode começar um pouco antes do ponto escolhido.
 - A saída em MP4 exige um navegador com codificador de vídeo H.264 embutido, como Chrome, Edge ou Safari 16.4 ou posterior.
 
-## Files (documentos)
+## Arquivos
 
 - **Entrada:** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV e JSON.
 - **Saída:** PDF, texto simples, HTML e Markdown. CSV e JSON só aparecem quando o arquivo já tem linhas e colunas, como um arquivo CSV ou JSON.
@@ -89,16 +89,16 @@ Alguns arquivos não podem ser convertidos aqui de jeito nenhum, geralmente porq
 
 Algumas tarefas transformam um tipo de arquivo em outro, e cada uma diz o que sacrifica antes de começar:
 
-- **Save as one PDF.** Cada imagem da fila vira uma página. A transparência é preenchida de branco e não há texto selecionável.
-- **Save the sound only.** Tira a trilha de som de um vídeo, em MP3, M4A ou WAV.
-- **Join into one PDF.** Todos os documentos da fila em um só arquivo, cada um começando em uma nova página.`,
+- **Salvar como um único PDF.** Cada imagem da fila vira uma página. A transparência é preenchida de branco e não há texto selecionável.
+- **Salvar só o som.** Tira a trilha de som de um vídeo, em MP3, M4A ou WAV.
+- **Juntar em um único PDF.** Todos os documentos da fila em um só arquivo, cada um começando em uma nova página.`,
   },
   {
     id: 'converting-documents',
     group: 'Como funciona',
     title: 'Converter documentos',
     summary: 'O que é mantido do Word e de outros arquivos, e o que não é.',
-    body: `A aba Files lê um documento, descobre sua estrutura e depois escreve essa estrutura de novo no formato que você escolher. Ela não tira uma foto de cada página. Por isso o resultado tem texto de verdade, selecionável, mas também por isso não fica exatamente igual ao original.
+    body: `A aba Arquivos lê um documento, descobre sua estrutura e depois escreve essa estrutura de novo no formato que você escolher. Ela não tira uma foto de cada página. Por isso o resultado tem texto de verdade, selecionável, mas também por isso não fica exatamente igual ao original.
 
 ## O que é mantido
 
@@ -129,7 +129,7 @@ Os PDFs são criados com fontes padrão que todo leitor de PDF já tem. Elas cob
 - Para uma planilha, salve-a primeiro como CSV e converta esse arquivo.
 - Para uma apresentação, exporte-a para PDF no programa que a criou.
 - Para editar, dividir ou assinar um PDF, use o Universal PDF. Este app cria PDFs, mas não os lê.
-- Coloque vários documentos na fila e use **Join into one PDF** para juntá-los em um único arquivo.`,
+- Coloque vários documentos na fila e use **Juntar em um único PDF** para juntá-los em um único arquivo.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ Os PDFs são criados com fontes padrão que todo leitor de PDF já tem. Elas cob
 
 ## Como adicionar uma pasta
 
-1. Arraste a pasta até o círculo. No computador, você também pode usar **or choose a folder** (ou escolher uma pasta), embaixo do círculo. Os celulares só permitem escolher arquivos avulsos, então essa opção não aparece neles.
+1. Arraste a pasta até o círculo. No computador, você também pode usar **ou escolher uma pasta**, embaixo do círculo. Os celulares só permitem escolher arquivos avulsos, então essa opção não aparece neles.
 2. O app olha dentro da pasta e de todas as subpastas, e coloca cada arquivo na aba certa: imagens, áudio, vídeo ou documentos.
 3. Escolha as configurações em cada aba e converta como de costume.
 

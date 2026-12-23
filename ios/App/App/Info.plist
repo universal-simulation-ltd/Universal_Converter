@@ -18,6 +18,17 @@
 	     home-screen name). -->
 	<key>CFBundleName</key>
 	<string>Universal Converter</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>it</string>
+		<string>de</string>
+		<string>pt-BR</string>
+		<string>pt-PT</string>
+		<string>tr</string>
+	</array>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

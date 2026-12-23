@@ -27,6 +27,7 @@
 // re-encoder for a `{ kind: 'image' }` block, and one copy is the point of the
 // package. What is left in this file is the app feature that is genuinely this
 // app's: one full-bleed page per picture.
+import { getT } from '../i18n/runtime.ts'
 import { PdfDocument, imageToJpeg, type PdfImage } from '@unisim/doc'
 
 export type PdfPageSource = PdfImage
@@ -37,7 +38,7 @@ export { imageToJpeg }
  * pixel is a point and the page is exactly the size of the picture on it.
  */
 export function buildPdf(pages: readonly PdfPageSource[], title: string): Blob {
-  if (!pages.length) throw new Error('A PDF needs at least one page.')
+  if (!pages.length) throw new Error(getT()('msg.pdf_empty'))
 
   const pdf = new PdfDocument()
   for (const image of pages) {

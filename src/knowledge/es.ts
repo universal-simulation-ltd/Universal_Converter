@@ -58,7 +58,7 @@ Algunos archivos no se pueden convertir aquí en absoluto, normalmente porque le
     group: 'Cómo funciona',
     title: 'Qué puede convertir Universal Converter',
     summary: 'Las pestañas, los formatos que aceptan y lo que producen.',
-    body: `Universal Converter tiene cinco pestañas. **All** (todo) acepta cualquier cosa y coloca cada archivo en la pestaña adecuada por usted. Las otras cuatro se ocupan cada una de un tipo de archivo.
+    body: `Universal Converter tiene cinco pestañas. **Todo** acepta cualquier cosa y coloca cada archivo en la pestaña adecuada por usted. Las otras cuatro se ocupan cada una de un tipo de archivo.
 
 ## Audio
 
@@ -67,7 +67,7 @@ Algunos archivos no se pueden convertir aquí en absoluto, normalmente porque le
 - Puede recortar, cambiar la frecuencia de muestreo, pasar a mono e igualar el volumen. Datos como el título y el artista pueden copiarse en archivos MP3 y Opus.
 - Suelte un vídeo aquí para obtener solo su sonido.
 
-## Images (imágenes)
+## Imágenes
 
 - **Entrada:** PNG, JPEG, HEIC y HEIF de iPhone, WebP, GIF, BMP, AVIF y SVG.
 - **Salida:** WebP, JPEG, PNG, AVIF si su navegador puede escribirlo, y GIF.
@@ -80,7 +80,7 @@ Algunos archivos no se pueden convertir aquí en absoluto, normalmente porque le
 - Puede recortar, cambiar el tamaño y ajustar la calidad. Los recortes empiezan en el fotograma clave más cercano, una imagen completa de la que dependen los fotogramas de alrededor, así que un corte puede empezar algo antes del punto elegido.
 - La salida MP4 necesita un navegador con codificador de vídeo H.264 integrado, como Chrome, Edge o Safari 16.4 o posterior.
 
-## Files (documentos)
+## Archivos
 
 - **Entrada:** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV y JSON.
 - **Salida:** PDF, texto sin formato, HTML y Markdown. CSV y JSON solo se ofrecen cuando el archivo ya tiene filas y columnas, como un archivo CSV o JSON.
@@ -89,16 +89,16 @@ Algunos archivos no se pueden convertir aquí en absoluto, normalmente porque le
 
 Algunas tareas convierten un tipo de archivo en otro, y cada una indica lo que sacrifica antes de empezar:
 
-- **Save as one PDF.** Cada imagen de la cola se convierte en una página. La transparencia se rellena de blanco y el texto no es seleccionable.
-- **Save the sound only.** Extrae la pista de sonido de un vídeo, como MP3, M4A o WAV.
-- **Join into one PDF.** Todos los documentos de la cola en un solo archivo, cada uno empezando en una página nueva.`,
+- **Guardar como un solo PDF.** Cada imagen de la cola se convierte en una página. La transparencia se rellena de blanco y el texto no es seleccionable.
+- **Guardar solo el sonido.** Extrae la pista de sonido de un vídeo, como MP3, M4A o WAV.
+- **Unir en un solo PDF.** Todos los documentos de la cola en un solo archivo, cada uno empezando en una página nueva.`,
   },
   {
     id: 'converting-documents',
     group: 'Cómo funciona',
     title: 'Convertir documentos',
     summary: 'Qué se conserva de Word y de otros archivos, y qué no.',
-    body: `La pestaña Files lee un documento, averigua su estructura y luego vuelve a escribir esa estructura en el formato que usted elija. No hace una foto de cada página. Por eso el resultado tiene texto real y seleccionable, pero también por eso no se ve exactamente igual que el original.
+    body: `La pestaña Archivos lee un documento, averigua su estructura y luego vuelve a escribir esa estructura en el formato que usted elija. No hace una foto de cada página. Por eso el resultado tiene texto real y seleccionable, pero también por eso no se ve exactamente igual que el original.
 
 ## Qué se conserva
 
@@ -129,7 +129,7 @@ Los PDF se escriben con fuentes estándar que todo lector de PDF ya tiene. Cubre
 - Para una hoja de cálculo, guárdela primero como CSV y convierta ese archivo.
 - Para una presentación, expórtela a PDF desde el programa que la creó.
 - Para editar, dividir o firmar un PDF, use Universal PDF. Esta aplicación escribe PDF, pero no los lee.
-- Ponga varios documentos en la cola y use **Join into one PDF** para unirlos en un solo archivo.`,
+- Ponga varios documentos en la cola y use **Unir en un solo PDF** para unirlos en un solo archivo.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ Los PDF se escriben con fuentes estándar que todo lector de PDF ya tiene. Cubre
 
 ## Cómo añadir una carpeta
 
-1. Arrastre la carpeta al círculo. En un ordenador también puede usar **or choose a folder** (o elegir una carpeta), debajo del círculo. Los teléfonos solo permiten elegir archivos sueltos, así que esa opción no aparece en ellos.
+1. Arrastre la carpeta al círculo. En un ordenador también puede usar **o elegir una carpeta**, debajo del círculo. Los teléfonos solo permiten elegir archivos sueltos, así que esa opción no aparece en ellos.
 2. La aplicación mira dentro de la carpeta y de todas sus subcarpetas, y coloca cada archivo en la pestaña adecuada: imágenes, audio, vídeo o documentos.
 3. Elija los ajustes en cada pestaña y convierta como siempre.
 

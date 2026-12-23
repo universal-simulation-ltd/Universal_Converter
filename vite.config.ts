@@ -96,7 +96,7 @@ export default defineConfig(({ mode }) => {
         manifest: {
           name: 'Universal Converter',
           short_name: 'UniConvert',
-          description: 'Convert audio and video in your browser — nothing is uploaded',
+          description: 'Convert audio and video in your browser: nothing is uploaded',
           theme_color: '#0f172a',
           background_color: '#e9edf4',
           display: 'standalone',

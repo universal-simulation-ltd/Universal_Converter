@@ -1,24 +1,25 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../../i18n'
 import { IMAGE_FORMATS, imageFormatMeta, imageFormatSupported } from '../../lib/formats'
 import { useConverterStore } from '../../stores/converterStore'
 import OtherExports from './OtherExports'
 import StudioActions from './StudioActions'
 import StudioShell from './StudioShell'
-import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle } from './PanelParts'
+import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle, choiceLabel, choices, type Choice } from './PanelParts'
 import { DEFAULT_IMAGE_SETTINGS, type ImageFormat, type MaxEdge } from '../../lib/types'
 
-const MAX_EDGES: { value: MaxEdge; label: string }[] = [
-  { value: 'source', label: 'Keep original size' },
-  { value: 2560, label: 'Fit within 2560 px' },
-  { value: 1920, label: 'Fit within 1920 px' },
-  { value: 1280, label: 'Fit within 1280 px' },
-  { value: 640, label: 'Fit within 640 px' },
+const MAX_EDGES: Choice<MaxEdge>[] = [
+  { value: 'source', label: (t) => t('common.keep_size') },
+  { value: 2560, label: (t) => t('image.fit', { n: 2560 }) },
+  { value: 1920, label: (t) => t('image.fit', { n: 1920 }) },
+  { value: 1280, label: (t) => t('image.fit', { n: 1280 }) },
+  { value: 640, label: (t) => t('image.fit', { n: 640 }) },
 ]
 
-const QUALITIES: { value: number; label: string }[] = [
-  { value: 0.6, label: 'Smaller' },
-  { value: 0.82, label: 'Balanced' },
-  { value: 0.95, label: 'Best' },
+const QUALITIES: Choice<number>[] = [
+  { value: 0.6, label: (t) => t('common.quality_smaller') },
+  { value: 0.82, label: (t) => t('common.quality_balanced') },
+  { value: 0.95, label: (t) => t('common.quality_best') },
 ]
 
 export default function ImageStudio() {
@@ -40,6 +41,7 @@ export default function ImageStudio() {
 }
 
 function ImagePanel() {
+  const t = useT()
   const settings = useConverterStore((s) => s.image)
   const running = useConverterStore((s) => s.running)
   const update = useConverterStore((s) => s.updateImage)
@@ -98,15 +100,15 @@ function ImagePanel() {
   const quality = nearestQuality(settings.quality)
   const changed: string[] = []
   if (target.lossy && quality !== DEFAULT_IMAGE_SETTINGS.quality)
-    changed.push(QUALITIES.find((q) => q.value === quality)?.label ?? '')
+    changed.push(choiceLabel(t, QUALITIES, quality))
   if (settings.maxEdge !== 'source')
-    changed.push(MAX_EDGES.find((e) => e.value === settings.maxEdge)?.label ?? '')
-  if (settings.format === 'gif' && settings.dither) changed.push('Dithered')
+    changed.push(choiceLabel(t, MAX_EDGES, settings.maxEdge))
+  if (settings.format === 'gif' && settings.dither) changed.push(t('common.dithered'))
 
   return (
     <>
       <Panel>
-        <Field label="Convert to">
+        <Field label={t('common.convert_to')}>
           <div className="flex flex-wrap gap-1.5">
             {IMAGE_FORMATS.map((f) => (
               <FormatChip
@@ -115,15 +117,15 @@ function ImagePanel() {
                 selected={settings.format === f.id}
                 ready={supported[f.id]}
                 disabled={running}
-                title={supported[f.id] ? undefined : `This browser can’t write ${f.label}`}
+                title={supported[f.id] ? undefined : t('image.cannot_tip', { format: f.label })}
                 onSelect={() => update({ format: f.id })}
               />
             ))}
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">{target.blurb}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t(target.blurb)}</p>
           {!ready && (
             <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              This browser can’t write {target.label}. JPEG, PNG and GIF work everywhere.
+              {t('image.cannot', { format: target.label })}
             </p>
           )}
         </Field>
@@ -141,8 +143,7 @@ function ImagePanel() {
             silence and the same "-100%". A format's limits are not a setting. */}
         {flattening && (
           <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-            One of these GIFs is animated, and {target.label} holds a single picture — so only its
-            first frame will be converted. Choose GIF to keep the animation.
+            {t('image.flattening', { format: target.label })}
           </p>
         )}
 
@@ -153,34 +154,32 @@ function ImagePanel() {
             long after the file was converted, by someone else. */}
         {flatteningAlpha && (
           <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-            Something here is see-through, and JPEG has no transparency — those areas will be
-            filled with white. Choose PNG or WebP to keep it.
+            {t('image.alpha')}
           </p>
         )}
 
         <p className="rounded-lg bg-slate-50 px-2.5 py-2 text-[11px] text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-          Metadata is dropped on the way through — the canvas re-encode keeps pixels, not EXIF. That
-          means location and camera details don’t travel with the converted file.
+          {t('image.metadata')}
         </p>
 
         <Divider />
 
         <Collapsible
-          label="Fine-tune"
-          summary={changed.length ? changed.join(' · ') : 'Default settings'}
+          label={t('common.fine_tune')}
+          summary={changed.length ? changed.join(' · ') : t('common.default_settings')}
         >
           {target.lossy && (
-            <Field label="Quality">
+            <Field label={t('common.quality')}>
               <Segmented
-                options={QUALITIES}
+                options={choices(t, QUALITIES)}
                 value={quality}
                 disabled={running}
                 onChange={(quality) => update({ quality })}
               />
               <p className="text-[10.5px] text-slate-400">
                 {settings.format === 'gif'
-                  ? 'A GIF has no quality dial — this sets how many of its 255 colours get used. Balanced is 209.'
-                  : 'Lossy formats trade detail for size. Balanced is the sweet spot for photos.'}
+                  ? t('image.quality_gif')
+                  : t('image.quality_hint')}
               </p>
             </Field>
           )}
@@ -191,30 +190,29 @@ function ImagePanel() {
           {settings.format === 'gif' && (
             <>
               <Toggle
-                label="Smooth the colours"
-                hint="Dithers gradients so they don’t band — but it makes the file noticeably bigger"
+                label={t('common.smooth')}
+                hint={t('common.smooth_hint')}
                 on={settings.dither}
                 disabled={running}
                 onChange={(dither) => update({ dither })}
               />
               {animated && (
                 <p className="text-[10.5px] text-slate-400">
-                  On an animated GIF it costs more than usual: the noise differs from frame to frame
-                  even where nothing moved, which defeats the frame differencing.
+                  {t('image.smooth_animated')}
                 </p>
               )}
             </>
           )}
 
-          <Field label="Size">
+          <Field label={t('common.size')}>
             <Select
-              options={MAX_EDGES}
+              options={choices(t, MAX_EDGES)}
               value={settings.maxEdge}
               disabled={running}
               onChange={(maxEdge) => update({ maxEdge })}
             />
             <p className="text-[10.5px] text-slate-400">
-              Scales the longest edge down, keeping the aspect ratio. Never scales up.
+              {t('image.size_hint')}
             </p>
           </Field>
         </Collapsible>

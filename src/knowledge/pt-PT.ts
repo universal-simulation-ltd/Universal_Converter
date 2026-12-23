@@ -58,16 +58,16 @@ Alguns ficheiros não podem de todo ser convertidos aqui, normalmente porque lê
     group: 'Como funciona',
     title: 'O que o Universal Converter pode converter',
     summary: 'Os separadores, os formatos que aceitam e o que produzem.',
-    body: `O Universal Converter tem cinco separadores. **All** (tudo) aceita qualquer coisa e coloca cada ficheiro no separador certo por si. Os outros quatro tratam, cada um, de um tipo de ficheiro.
+    body: `O Universal Converter tem cinco separadores. **Tudo** aceita qualquer coisa e coloca cada ficheiro no separador certo por si. Os outros quatro tratam, cada um, de um tipo de ficheiro.
 
-## Audio (áudio)
+## Áudio
 
 - **Entrada:** WAV, MP3, M4A e AAC, FLAC, OGG, Opus, AIFF e áudio WebM.
 - **Saída:** MP3, M4A, Opus, FLAC, WAV e AIFF. M4A e Opus dependem de o seu navegador os suportar.
 - Pode cortar, alterar a frequência de amostragem, misturar em mono e uniformizar o volume. Dados como o título e o artista podem ser copiados para ficheiros MP3 e Opus.
 - Largue aqui um vídeo para ficar só com o som.
 
-## Images (imagens)
+## Imagens
 
 - **Entrada:** PNG, JPEG, HEIC e HEIF do iPhone, WebP, GIF, BMP, AVIF e SVG.
 - **Saída:** WebP, JPEG, PNG, AVIF quando o navegador o consegue escrever, e GIF.
@@ -80,7 +80,7 @@ Alguns ficheiros não podem de todo ser convertidos aqui, normalmente porque lê
 - Pode cortar, redimensionar e ajustar a qualidade. Os cortes começam na imagem-chave mais próxima, uma imagem completa da qual dependem as imagens à volta, por isso um corte pode começar um pouco antes do ponto escolhido.
 - A saída em MP4 exige um navegador com codificador de vídeo H.264 integrado, como o Chrome, o Edge ou o Safari 16.4 ou posterior.
 
-## Files (documentos)
+## Ficheiros
 
 - **Entrada:** DOCX, DOC, ODT, RTF, TXT, Markdown, HTML, CSV e JSON.
 - **Saída:** PDF, texto simples, HTML e Markdown. CSV e JSON só são propostos quando o ficheiro já tem linhas e colunas, como um ficheiro CSV ou JSON.
@@ -89,16 +89,16 @@ Alguns ficheiros não podem de todo ser convertidos aqui, normalmente porque lê
 
 Algumas tarefas transformam um tipo de ficheiro noutro, e cada uma diz o que sacrifica antes de começar:
 
-- **Save as one PDF.** Cada imagem na fila passa a ser uma página. A transparência é preenchida a branco e não há texto selecionável.
-- **Save the sound only.** Retira a faixa de som de um vídeo, em MP3, M4A ou WAV.
-- **Join into one PDF.** Todos os documentos da fila num só ficheiro, cada um a começar numa nova página.`,
+- **Guardar como um único PDF.** Cada imagem na fila passa a ser uma página. A transparência é preenchida a branco e não há texto selecionável.
+- **Guardar só o som.** Retira a faixa de som de um vídeo, em MP3, M4A ou WAV.
+- **Juntar num único PDF.** Todos os documentos da fila num só ficheiro, cada um a começar numa nova página.`,
   },
   {
     id: 'converting-documents',
     group: 'Como funciona',
     title: 'Converter documentos',
     summary: 'O que se mantém do Word e de outros ficheiros, e o que não se mantém.',
-    body: `O separador Files lê um documento, identifica a sua estrutura e depois escreve essa estrutura de novo no formato que escolher. Não tira uma fotografia a cada página. É por isso que o resultado tem texto verdadeiro e selecionável, mas também é por isso que não fica exatamente igual ao original.
+    body: `O separador Ficheiros lê um documento, identifica a sua estrutura e depois escreve essa estrutura de novo no formato que escolher. Não tira uma fotografia a cada página. É por isso que o resultado tem texto verdadeiro e selecionável, mas também é por isso que não fica exatamente igual ao original.
 
 ## O que se mantém
 
@@ -129,7 +129,7 @@ Os PDFs são escritos com tipos de letra padrão que qualquer leitor de PDF já 
 - Para uma folha de cálculo, guarde-a primeiro como CSV e converta esse ficheiro.
 - Para uma apresentação, exporte-a para PDF a partir do programa que a criou.
 - Para editar, dividir ou assinar um PDF, use o Universal PDF. Esta aplicação escreve PDFs, mas não os lê.
-- Coloque vários documentos na fila e use **Join into one PDF** para os juntar num único ficheiro.`,
+- Coloque vários documentos na fila e use **Juntar num único PDF** para os juntar num único ficheiro.`,
   },
   {
     id: 'converting-folders',
@@ -140,7 +140,7 @@ Os PDFs são escritos com tipos de letra padrão que qualquer leitor de PDF já 
 
 ## Como adicionar uma pasta
 
-1. Arraste a pasta para o círculo. Num computador, pode também usar **or choose a folder** (ou escolher uma pasta), por baixo do círculo. Os telemóveis só permitem escolher ficheiros avulsos, por isso essa opção não aparece neles.
+1. Arraste a pasta para o círculo. Num computador, pode também usar **ou escolher uma pasta**, por baixo do círculo. Os telemóveis só permitem escolher ficheiros avulsos, por isso essa opção não aparece neles.
 2. A aplicação percorre a pasta e todas as subpastas, e coloca cada ficheiro no separador certo: imagens, áudio, vídeo ou documentos.
 3. Escolha as definições em cada separador e converta como habitualmente.
 

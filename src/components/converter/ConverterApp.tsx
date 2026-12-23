@@ -1,5 +1,6 @@
 import type { KeyboardEvent, RefObject } from 'react'
 import { isDefaultTabOrder, useDefaultView, useTabReorder, type TabReorder, type UseDefaultView } from '@unisim/sdk'
+import { useT, type MessageKey } from '../../i18n'
 import { PHONE } from '../../native/shell'
 import { useTabOrder } from '../../native/tabOrder'
 import { TABS, useConverterStore } from '../../stores/converterStore'
@@ -23,6 +24,7 @@ import type { TabId } from '../../stores/converterStore'
 //             to a laid-out PDF or to each other. Our own readers and our own
 //             text-flow PDF writer; see `lib/doc`.
 export default function ConverterApp() {
+  const t = useT()
   const tab = useConverterStore((s) => s.tab)
   const setTab = useConverterStore((s) => s.setTab)
   // Double-tap a tab to open the app on it (James, 2026-09-30). The store read
@@ -61,14 +63,14 @@ export default function ConverterApp() {
             arrow keys that then did nothing. */}
         <div
           role="tablist"
-          aria-label="What to convert"
+          aria-label={t('tabs.label')}
           onKeyDown={onTabKey}
           className={`${CONTAINER} md:py-3`}
         >
           <div className="u-tabs u-tabs--dock" ref={PHONE ? (reorder.barRef as RefObject<HTMLDivElement>) : undefined}>
           {/* The hints: see TAB_COPY. */}
           {shownOrder.map((id) => (
-            <TopTab key={id} id={id} current={tab} onClick={setTab} dv={dv} label={TAB_COPY[id].label} hint={TAB_COPY[id].hint} reorder={PHONE ? reorder : null} />
+            <TopTab key={id} id={id} current={tab} onClick={setTab} dv={dv} label={t(TAB_COPY[id].label)} hint={t(TAB_COPY[id].hint)} reorder={PHONE ? reorder : null} />
           ))}
           </div>
         </div>
@@ -108,12 +110,12 @@ const TAB_ORDER: TabId[] = ['all', 'audio', 'image', 'video', 'document']
 // first thing a newcomer saw was a tab bar that looked broken. "On your
 // device" is not lost: every tab opens on a PrivacyNote, and the landing lead
 // says it too.
-const TAB_COPY: Record<TabId, { label: string; hint: string }> = {
-  all: { label: 'All', hint: 'Anything — sorted for you' },
-  audio: { label: 'Audio', hint: 'MP3, M4A, FLAC & more' },
-  image: { label: 'Images', hint: 'Convert & resize' },
-  video: { label: 'Video', hint: 'Trim, resize & compress' },
-  document: { label: 'Files', hint: 'Word & text → PDF' },
+const TAB_COPY: Record<TabId, { label: MessageKey; hint: MessageKey }> = {
+  all: { label: 'tabs.all', hint: 'tabs.all_hint' },
+  audio: { label: 'tabs.audio', hint: 'tabs.audio_hint' },
+  image: { label: 'tabs.image', hint: 'tabs.image_hint' },
+  video: { label: 'tabs.video', hint: 'tabs.video_hint' },
+  document: { label: 'tabs.document', hint: 'tabs.document_hint' },
 }
 const tabId = (id: TabId) => `converter-tab-${id}`
 const panelId = (id: TabId) => `converter-panel-${id}`

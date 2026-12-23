@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { useT } from '../../i18n'
 import { VIDEO_FORMATS, videoFormatMeta } from '../../lib/formats'
 import { formatDuration, parseClock } from '../../lib/humanise'
 import { videoSupported } from '@unisim/media'
@@ -7,7 +8,7 @@ import { useConverterStore } from '../../stores/converterStore'
 import OtherExports from './OtherExports'
 import StudioActions from './StudioActions'
 import StudioShell from './StudioShell'
-import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle } from './PanelParts'
+import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle, choiceLabel, choices, type Choice } from './PanelParts'
 import {
   DEFAULT_GIF_SETTINGS,
   DEFAULT_VIDEO_SETTINGS,
@@ -28,19 +29,19 @@ import {
 // the panel swaps its middle rather than greying half of it out — a quality
 // slider that cannot affect the file is worse than an absent one.
 
-const HEIGHTS: { value: MaxHeight; label: string }[] = [
-  { value: 'source', label: 'Keep original size' },
-  { value: 2160, label: '4K — 2160p' },
+const HEIGHTS: Choice<MaxHeight>[] = [
+  { value: 'source', label: (t) => t('common.keep_size') },
+  { value: 2160, label: (t) => t('video.h_2160') },
   { value: 1440, label: '1440p' },
-  { value: 1080, label: 'Full HD — 1080p' },
-  { value: 720, label: 'HD — 720p' },
+  { value: 1080, label: (t) => t('video.h_1080') },
+  { value: 720, label: (t) => t('video.h_720') },
   { value: 480, label: '480p' },
 ]
 
-const QUALITIES: { value: VideoQuality; label: string }[] = [
-  { value: 'small', label: 'Smaller' },
-  { value: 'balanced', label: 'Balanced' },
-  { value: 'high', label: 'Best' },
+const QUALITIES: Choice<VideoQuality>[] = [
+  { value: 'small', label: (t) => t('common.quality_smaller') },
+  { value: 'balanced', label: (t) => t('common.quality_balanced') },
+  { value: 'high', label: (t) => t('common.quality_best') },
 ]
 
 const AUDIO_BITRATES: { value: number; label: string }[] = [
@@ -53,12 +54,12 @@ const AUDIO_BITRATES: { value: number; label: string }[] = [
 // The GIF's own ladder, and a much shorter one. "Keep original size" is offered
 // last rather than first because on this target it is nearly always the wrong
 // answer — see DEFAULT_GIF_SETTINGS.
-const GIF_EDGES: { value: GifEdge; label: string }[] = [
+const GIF_EDGES: Choice<GifEdge>[] = [
   { value: 640, label: '640 px' },
   { value: 480, label: '480 px' },
   { value: 320, label: '320 px' },
   { value: 240, label: '240 px' },
-  { value: 'source', label: 'Keep original size' },
+  { value: 'source', label: (t) => t('common.keep_size') },
 ]
 
 const GIF_RATES: { value: GifFps; label: string }[] = [
@@ -86,6 +87,7 @@ export default function VideoStudio() {
 }
 
 function VideoPanel() {
+  const t = useT()
   const videoTarget = useConverterStore((s) => s.videoTarget)
   const running = useConverterStore((s) => s.running)
   const setTarget = useConverterStore((s) => s.setVideoTarget)
@@ -119,7 +121,7 @@ function VideoPanel() {
   return (
     <>
       <Panel>
-        <Field label="Convert to">
+        <Field label={t('common.convert_to')}>
           <div className="flex flex-wrap gap-1.5">
             {VIDEO_FORMATS.map((f) => (
               <FormatChip
@@ -132,29 +134,25 @@ function VideoPanel() {
               />
             ))}
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">{target.blurb}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t(target.blurb)}</p>
 
           {videoTarget === 'gif' && (
             <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] leading-snug text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              <span className="font-semibold">A GIF has no sound</span>, and 256 colours in the whole
-              animation — so a gradient or a sunset will band a little. It is also much larger than
-              the same clip as MP4: a few seconds is a few megabytes. Keep it short.
+              {t.rich('video.gif_warning', {
+                b: <span className="font-semibold">{t('video.gif_warning_b')}</span>,
+              })}
             </p>
           )}
 
           {videoTarget === 'mp4' && encoderReady === false && (
             <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] leading-snug text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              This browser has no WebCodecs H.264 encoder, so it can’t write an MP4.
-              {decoderReady === true
-                ? ' It can still read one, so GIF above will work here. Chrome and Edge do both.'
-                : ' Chrome and Edge have one. The audio and images tabs work everywhere.'}
+              {decoderReady === true ? t('video.no_encoder_gif') : t('video.no_encoder')}
             </p>
           )}
 
           {videoTarget === 'gif' && decoderReady === false && (
             <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] leading-snug text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              This browser has no WebCodecs H.264 decoder, so it can’t take a video apart to make a
-              GIF — Chrome and Edge have one. The audio and images tabs work everywhere.
+              {t('video.no_decoder')}
             </p>
           )}
         </Field>
@@ -170,68 +168,68 @@ function VideoPanel() {
 }
 
 function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
+  const t = useT()
   const settings = useConverterStore((s) => s.video)
   const running = useConverterStore((s) => s.running)
   const update = useConverterStore((s) => s.updateVideo)
 
   const changed: string[] = []
   if (settings.maxHeight !== 'source') {
-    changed.push(HEIGHTS.find((h) => h.value === settings.maxHeight)?.label ?? '')
+    changed.push(choiceLabel(t, HEIGHTS, settings.maxHeight))
   }
   if (settings.quality !== DEFAULT_VIDEO_SETTINGS.quality) {
-    changed.push(QUALITIES.find((q) => q.value === settings.quality)?.label ?? '')
+    changed.push(choiceLabel(t, QUALITIES, settings.quality))
   }
-  if (!settings.keepAudio) changed.push('Silent')
+  if (!settings.keepAudio) changed.push(t('video.silent'))
   else if (settings.audioBitrateKbps !== DEFAULT_VIDEO_SETTINGS.audioBitrateKbps) {
-    changed.push(`Audio ${settings.audioBitrateKbps} kbps`)
+    changed.push(t('video.audio_kbps', { n: settings.audioBitrateKbps }))
   }
-  if (settings.trim.enabled) changed.push('Trimmed')
+  if (settings.trim.enabled) changed.push(t('common.trimmed'))
 
   return (
     // Shut on arrival, both targets (owner ask, 2026-08-31). `summary` is what
     // keeps that honest: a trim or a resolution carried over from an earlier
     // conversion is still readable with the section closed.
     <Collapsible
-      label="Fine-tune"
-      summary={changed.length ? changed.join(' · ') : 'Default settings'}
+      label={t('common.fine_tune')}
+      summary={changed.length ? changed.join(' · ') : t('common.default_settings')}
     >
-      <Field label="Resolution">
+      <Field label={t('video.resolution')}>
         <Select
-          options={HEIGHTS}
+          options={choices(t, HEIGHTS)}
           value={settings.maxHeight}
           disabled={running}
           onChange={(maxHeight) => update({ maxHeight })}
         />
         <p className="text-[10.5px] text-slate-400">
-          Names the shorter edge, so a clip filmed upright stays upright. Never scaled up.
+          {t('video.resolution_hint')}
         </p>
       </Field>
 
-      <Field label="Quality">
+      <Field label={t('common.quality')}>
         <Segmented
-          options={QUALITIES}
+          options={choices(t, QUALITIES)}
           value={settings.quality}
           disabled={running || !engineReady}
           onChange={(quality) => update({ quality })}
         />
         <p className="text-[10.5px] text-slate-400">
-          Sets the bitrate from the frame size and rate, so 4K and 720p each get a budget that
-          suits them.
+          {t('video.quality_hint')}
         </p>
       </Field>
 
       <Divider />
 
       <Toggle
-        label="Keep the audio"
-        hint="Re-encoded to AAC alongside the picture. Off writes a silent file"
+        label={t('video.keep_audio')}
+        hint={t('video.keep_audio_hint')}
         on={settings.keepAudio}
         disabled={running}
         onChange={(keepAudio) => update({ keepAudio })}
       />
 
       {settings.keepAudio && (
-        <Field label="Audio bitrate">
+        <Field label={t('video.audio_bitrate')}>
           <Segmented
             options={AUDIO_BITRATES}
             value={settings.audioBitrateKbps}
@@ -239,7 +237,7 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
             onChange={(audioBitrateKbps) => update({ audioBitrateKbps })}
           />
           <p className="text-[10.5px] text-slate-400">
-            kbps, constant. 128 is plenty for anything but music.
+            {t('video.audio_bitrate_hint')}
           </p>
         </Field>
       )}
@@ -250,6 +248,7 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
 }
 
 function GifAdvanced() {
+  const t = useT()
   const settings = useConverterStore((s) => s.gif)
   const trim = useConverterStore((s) => s.video.trim)
   const running = useConverterStore((s) => s.running)
@@ -257,32 +256,31 @@ function GifAdvanced() {
 
   const changed: string[] = []
   if (settings.maxEdge !== DEFAULT_GIF_SETTINGS.maxEdge) {
-    changed.push(GIF_EDGES.find((e) => e.value === settings.maxEdge)?.label ?? '')
+    changed.push(choiceLabel(t, GIF_EDGES, settings.maxEdge))
   }
-  if (settings.fps !== DEFAULT_GIF_SETTINGS.fps) changed.push(`${settings.fps} fps`)
-  if (settings.dither) changed.push('Dithered')
-  if (!settings.loop) changed.push('Plays once')
-  if (trim.enabled) changed.push('Trimmed')
+  if (settings.fps !== DEFAULT_GIF_SETTINGS.fps) changed.push(t('video.fps', { n: settings.fps }))
+  if (settings.dither) changed.push(t('common.dithered'))
+  if (!settings.loop) changed.push(t('video.plays_once'))
+  if (trim.enabled) changed.push(t('common.trimmed'))
 
   return (
     <Collapsible
-      label="Fine-tune"
-      summary={changed.length ? changed.join(' · ') : `${DEFAULT_GIF_SETTINGS.maxEdge} px · ${DEFAULT_GIF_SETTINGS.fps} fps`}
+      label={t('common.fine_tune')}
+      summary={changed.length ? changed.join(' · ') : `${DEFAULT_GIF_SETTINGS.maxEdge} px · ${t('video.fps', { n: DEFAULT_GIF_SETTINGS.fps })}`}
     >
-      <Field label="Size">
+      <Field label={t('common.size')}>
         <Select
-          options={GIF_EDGES}
+          options={choices(t, GIF_EDGES)}
           value={settings.maxEdge}
           disabled={running}
           onChange={(maxEdge) => update({ maxEdge })}
         />
         <p className="text-[10.5px] text-slate-400">
-          The longest edge, so an upright clip stays upright. Never scaled up. Halving this is the
-          single biggest thing you can do to the file size.
+          {t('video.size_hint')}
         </p>
       </Field>
 
-      <Field label="Frame rate">
+      <Field label={t('video.frame_rate')}>
         <Segmented
           options={GIF_RATES}
           value={settings.fps}
@@ -290,24 +288,23 @@ function GifAdvanced() {
           onChange={(fps) => update({ fps })}
         />
         <p className="text-[10.5px] text-slate-400">
-          Frames per second. 25 is the most a GIF can hold to honestly — its timing is measured in
-          hundredths of a second, and 30 fps doesn’t divide into them.
+          {t('video.frame_rate_hint')}
         </p>
       </Field>
 
       <Divider />
 
       <Toggle
-        label="Smooth the colours"
-        hint="Dithers gradients so they don’t band — but it makes the file noticeably bigger"
+        label={t('common.smooth')}
+        hint={t('common.smooth_hint')}
         on={settings.dither}
         disabled={running}
         onChange={(dither) => update({ dither })}
       />
 
       <Toggle
-        label="Loop forever"
-        hint="Off plays the animation once and stops on the last frame"
+        label={t('video.loop')}
+        hint={t('video.loop_hint')}
         on={settings.loop}
         disabled={running}
         onChange={(loop) => update({ loop })}
@@ -324,6 +321,7 @@ function GifAdvanced() {
  * about MP4 versus GIF, should not have to type it again.
  */
 function TrimToggle() {
+  const t = useT()
   const trim = useConverterStore((s) => s.video.trim)
   const running = useConverterStore((s) => s.running)
   const update = useConverterStore((s) => s.updateVideo)
@@ -331,8 +329,8 @@ function TrimToggle() {
   return (
     <>
       <Toggle
-        label="Trim"
-        hint="Keep only part of each file — same window for the whole queue"
+        label={t('common.trim')}
+        hint={t('common.trim_hint')}
         on={trim.enabled}
         disabled={running}
         onChange={(enabled) => update({ trim: { ...trim, enabled } })}
@@ -346,6 +344,7 @@ function TrimToggle() {
 // unparseable field says so and holds the last good value rather than silently
 // trimming from zero.
 function TrimFields() {
+  const t = useT()
   const hintId = useId()
   const trim = useConverterStore((s) => s.video.trim)
   const running = useConverterStore((s) => s.running)
@@ -380,7 +379,7 @@ function TrimFields() {
     <div className="flex flex-col gap-2 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">Start</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">{t('common.trim_start')}</span>
           <input
             value={startText}
             disabled={running}
@@ -395,12 +394,12 @@ function TrimFields() {
           />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">End</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-slate-500 dark:text-slate-400">{t('common.trim_end')}</span>
           <input
             value={endText}
             disabled={running}
             onChange={(e) => commitEnd(e.target.value)}
-            placeholder="end of file"
+            placeholder={t('common.trim_end_placeholder')}
             inputMode="text"
             aria-describedby={hintId}
             aria-invalid={endBad}
@@ -410,8 +409,8 @@ function TrimFields() {
       </div>
       <p id={hintId} className={`text-[10.5px] ${startBad || endBad ? 'text-red-700 dark:text-red-400' : 'text-slate-400'}`}>
         {startBad || endBad
-          ? 'Use mm:ss, h:mm:ss, or a number of seconds.'
-          : 'Cuts begin at the nearest keyframe at or before the start time.'}
+          ? t('common.trim_bad')
+          : t('video.trim_help')}
       </p>
     </div>
   )
