@@ -1,3 +1,4 @@
+import OpenIn from './OpenIn'
 import { useState } from 'react'
 import { DropAnywhere, DropRing, useFileDrop, buttonClass } from '@unisim/sdk'
 import { useT } from '../../i18n'
@@ -228,13 +229,16 @@ function DownloadEverything() {
   const done = items.filter((i) => i.result).length
   if (done === 0) return null
   return (
-    <button
-      type="button"
-      disabled={running}
-      onClick={() => void downloadEverything()}
-      className={`${buttonClass('primary')} w-full`}
-    >
-      {t.plural('all.download', done)}
-    </button>
+    <>
+      <button
+        type="button"
+        disabled={running}
+        onClick={() => void downloadEverything()}
+        className={`${buttonClass('primary')} w-full`}
+      >
+        {t.plural('all.download', done)}
+      </button>
+      {!running && <OpenIn items={items} />}
+    </>
   )
 }

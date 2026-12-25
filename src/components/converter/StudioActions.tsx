@@ -5,6 +5,7 @@ import { canPickSaveLocation } from '../../lib/download'
 import { formatBytes } from '../../lib/humanise'
 import { kindTotals, savingPercent, useConverterStore } from '../../stores/converterStore'
 import type { MediaKind } from '../../lib/types'
+import OpenIn from './OpenIn'
 
 /**
  * The bottom of a studio's right-hand column: ONE card, with the ring at the
@@ -408,6 +409,8 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
                 {convertLabel}
               </button>
             )}
+
+            {!running && <OpenIn items={items.filter((i) => i.kind === kind)} />}
 
             {running && (
               <button type="button" onClick={cancel} className={secondary}>
