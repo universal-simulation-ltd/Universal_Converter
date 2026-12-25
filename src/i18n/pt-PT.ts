@@ -160,6 +160,7 @@ export const ptPT: Draft = {
     st_skipped: 'Ignorado',
   },
   actions: {
+    cancel: 'Cancelar',
     converting: 'A converter…',
     done_of: '{done} de {total} prontos',
     converted_one: 'ficheiro convertido',
@@ -230,6 +231,11 @@ export const ptPT: Draft = {
     size_hint: 'Reduz o lado maior e mantém a proporção. Nunca amplia.',
   },
   video: {
+    turn: 'Rodar',
+    turn_none: 'Não',
+    turn_right: '90° à direita',
+    turn_left: '90° à esquerda',
+    turned: 'Rodado {n}°',
     h_2160: '4K (2160p)',
     h_1080: 'Full HD (1080p)',
     h_720: 'HD (720p)',

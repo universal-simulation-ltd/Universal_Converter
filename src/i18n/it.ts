@@ -160,6 +160,7 @@ export const it: Draft = {
     st_skipped: 'Saltato',
   },
   actions: {
+    cancel: 'Annulla',
     converting: 'Conversione…',
     done_of: '{done} di {total} fatti',
     converted_one: 'file convertito',
@@ -230,6 +231,11 @@ export const it: Draft = {
     size_hint: 'Riduce il lato più lungo mantenendo le proporzioni. Non ingrandisce mai.',
   },
   video: {
+    turn: 'Ruota',
+    turn_none: 'No',
+    turn_right: '90° a destra',
+    turn_left: '90° a sinistra',
+    turned: 'Ruotato di {n}°',
     h_2160: '4K (2160p)',
     h_1080: 'Full HD (1080p)',
     h_720: 'HD (720p)',

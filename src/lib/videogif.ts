@@ -30,6 +30,7 @@ import {
 } from '@unisim/media'
 import { ColourCube, GifWriter, MAX_COLOURS, PaletteMap, quantiseFrame } from './gif'
 import { targetSize } from './resize'
+import type { Rotation } from './rotateMp4'
 import type { ConvertedFile, GifSettings, TrimSettings } from './types'
 
 /**
@@ -77,6 +78,7 @@ export async function convertVideoToGif(
   settings: GifSettings,
   trim: TrimSettings,
   onProgress: (fraction: number) => void = () => {},
+  turn: Rotation = 0,
 ): Promise<ConvertedFile> {
   if (typeof VideoDecoder === 'undefined') {
     throw new Error(getT()('msg.gif_no_decoder'))
@@ -106,7 +108,12 @@ export async function convertVideoToGif(
     throw new Error(getT()('msg.trim_no_frames'))
   }
 
-  const size = targetSize(track.width, track.height, settings.maxEdge)
+  // The frames come out of the decoder as they were coded. A phone clip shot
+  // upright says so separately, and that is added to whatever was asked for.
+  const rotation = ((track.rotation + turn) % 360) as Rotation
+  const sideways = rotation % 180 !== 0
+  const coded = targetSize(track.width, track.height, settings.maxEdge)
+  const size = sideways ? { width: coded.height, height: coded.width } : coded
   const stepUs = 1_000_000 / settings.fps
 
   // A cheap upper bound first, so an hour-long film is refused in a moment
@@ -118,7 +125,7 @@ export async function convertVideoToGif(
   const cube = new ColourCube()
   const times: number[] = []
   await eachSampledFrame(
-    { bytes, track, feed, startUs, endUs, stepUs, size },
+    { bytes, track, feed, startUs, endUs, stepUs, size, rotation },
     (pixels, timestampUs) => {
       cube.addFrame(pixels.data)
       times.push(timestampUs)
@@ -150,7 +157,7 @@ export async function convertVideoToGif(
   const nominalCs = Math.max(2, Math.round(100 / settings.fps))
 
   await eachSampledFrame(
-    { bytes, track, feed, startUs, endUs, stepUs, size },
+    { bytes, track, feed, startUs, endUs, stepUs, size, rotation },
     (pixels, timestampUs) => {
       const indices = quantiseFrame(pixels.data, size.width, size.height, map, settings.dither)
       const cs = Math.round((timestampUs - startUs) / 10_000)
@@ -199,6 +206,8 @@ interface PassInput {
   /** The gap between the frames we keep — the source's own rate is usually finer. */
   stepUs: number
   size: { width: number; height: number }
+  /** Degrees clockwise to draw each frame; `size` is already the turned one. */
+  rotation: Rotation
 }
 
 /**
@@ -214,7 +223,7 @@ async function eachSampledFrame(
   onFrame: (pixels: ImageData, timestampUs: number) => void,
   onProgress: (fraction: number) => void,
 ): Promise<void> {
-  const { bytes, track, feed, startUs, endUs, stepUs, size } = input
+  const { bytes, track, feed, startUs, endUs, stepUs, size, rotation } = input
 
   const canvas = new OffscreenCanvas(size.width, size.height)
   // `willReadFrequently` matters here more than anywhere else in this app: every
@@ -252,14 +261,23 @@ async function eachSampledFrame(
         // while it catches up.
         if (nextWantedUs <= timestamp) nextWantedUs = timestamp + stepUs
 
-        ctx.drawImage(frame, 0, 0, size.width, size.height)
+        const w = rotation % 180 === 0 ? size.width : size.height
+        const h = rotation % 180 === 0 ? size.height : size.width
+        ctx.setTransform(1, 0, 0, 1, size.width / 2, size.height / 2)
+        ctx.rotate((rotation * Math.PI) / 180)
+        ctx.drawImage(frame, -w / 2, -h / 2, w, h)
         onFrame(ctx.getImageData(0, 0, size.width, size.height), timestamp)
       } catch (err) {
         failure = asError(err)
       } finally {
         frame.close()
         seen++
-        onProgress(Math.min(1, seen / feed.length))
+        // A Cancel throws from here, outside the try above.
+        try {
+          onProgress(Math.min(1, seen / feed.length))
+        } catch (err) {
+          failure = asError(err)
+        }
       }
     },
     error: (err) => {

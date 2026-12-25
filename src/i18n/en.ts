@@ -172,6 +172,7 @@ const queue = {
 }
 
 const actions = {
+  cancel: 'Cancel',
   converting: 'Converting…',
   done_of: '{done} of {total} done',
   converted_one: 'file converted', // under a big number
@@ -246,6 +247,11 @@ const image = {
 }
 
 const video = {
+  turn: 'Rotate',
+  turn_none: 'None',
+  turn_right: '90° right',
+  turn_left: '90° left',
+  turned: 'Rotated {n}°',
   h_2160: '4K (2160p)',
   h_1080: 'Full HD (1080p)',
   h_720: 'HD (720p)',

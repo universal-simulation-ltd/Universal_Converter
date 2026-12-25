@@ -11,6 +11,8 @@ import { estimateImageBytes, sampleImage, type ImageSample } from '../lib/estima
 import { convertVideo } from '@unisim/media'
 import { probeDuration, probeVideo } from '../lib/probe'
 import { convertVideoToGif } from '../lib/videogif'
+import { cancellable, CancelledError } from '../lib/cancel'
+import { turnMp4, type Rotation } from '../lib/rotateMp4'
 import { tabAfterDrop, type TabId } from '../lib/routing'
 import {
   DEFAULT_AUDIO_SETTINGS,
@@ -68,6 +70,8 @@ interface ConverterState {
    * somebody typed.
    */
   videoTarget: VideoTarget
+  /** Degrees clockwise to turn the picture, for both of the video tab's targets. */
+  videoTurn: Rotation
   gif: GifSettings
   document: DocSettings
   /** True while a queue is running; the panel goes read-only. */
@@ -105,11 +109,14 @@ interface ConverterState {
   updateImage: (patch: Partial<ImageSettings>) => void
   updateVideo: (patch: Partial<VideoSettings>) => void
   setVideoTarget: (target: VideoTarget) => void
+  setVideoTurn: (turn: Rotation) => void
   updateGif: (patch: Partial<GifSettings>) => void
   updateDocument: (patch: Partial<DocSettings>) => void
   resetSettings: () => void
 
   convertAll: (kind: MediaKind) => Promise<void>
+  /** Stop the run in progress. Finished files are kept; the rest stay queued. */
+  cancel: () => void
   downloadItem: (id: string) => void
   /** Save one finished row through the OS file dialog, where there is one. */
   saveItemAs: (id: string) => void
@@ -135,6 +142,15 @@ export const KINDS: readonly MediaKind[] = ['image', 'audio', 'video', 'document
 
 function finished(items: QueueItem[]): Finished[] {
   return items.map((i) => ({ folder: i.folder, name: i.result!.name, blob: i.result!.blob }))
+}
+
+/** The run in progress, for Cancel. */
+let run: AbortController | null = null
+
+async function turned(file: { blob: Blob; name: string }, turn: Rotation): Promise<{ blob: Blob; name: string }> {
+  if (turn === 0) return file
+  const bytes = turnMp4(new Uint8Array(await file.blob.arrayBuffer()), turn)
+  return { blob: new Blob([bytes as BlobPart], { type: file.blob.type }), name: file.name }
 }
 
 function newId(): string {
@@ -318,6 +334,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
   image: DEFAULT_IMAGE_SETTINGS,
   video: DEFAULT_VIDEO_SETTINGS,
   videoTarget: 'mp4',
+  videoTurn: 0,
   gif: DEFAULT_GIF_SETTINGS,
   document: DEFAULT_DOC_SETTINGS,
   running: false,
@@ -503,6 +520,8 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
 
   setVideoTarget: (videoTarget) => set({ videoTarget, items: rearmed(get(), 'video') }),
 
+  setVideoTurn: (videoTurn) => set({ videoTurn, items: rearmed(get(), 'video') }),
+
   updateGif: (patch) => {
     set({ gif: { ...get().gif, ...patch }, items: rearmed(get(), 'video') })
   },
@@ -520,6 +539,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
       image: DEFAULT_IMAGE_SETTINGS,
       video: DEFAULT_VIDEO_SETTINGS,
       videoTarget: 'mp4',
+      videoTurn: 0,
       gif: DEFAULT_GIF_SETTINGS,
       document: DEFAULT_DOC_SETTINGS,
     })
@@ -533,6 +553,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
     }
 
     set({ running: true })
+    const { signal } = (run = new AbortController())
     try {
       // Snapshot the ids first: the queue can be added to while it runs, and a
       // pass should convert what was there when it started.
@@ -541,13 +562,15 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
         .map((i) => i.id)
 
       for (const id of pending) {
+        if (signal.aborted) break
         const item = get().items.find((i) => i.id === id)
         if (!item) continue // removed mid-run
         patch(id, { status: 'converting', progress: 0, error: null, notes: [] })
         try {
-          const onProgress = (fraction: number) => patch(id, { progress: fraction })
+          const report = (fraction: number) => patch(id, { progress: fraction })
           if (kind === 'document') {
-            const result = await convertDocument(item.file, get().document, onProgress)
+            const result = await cancellable(signal, report, (onProgress) =>
+              convertDocument(item.file, get().document, onProgress))
             // The notices ride WITH the result rather than replacing it: the
             // file is good and downloadable, and the sentences say what it
             // could not carry across.
@@ -559,18 +582,22 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
             })
             continue
           }
-          const result =
-            kind === 'audio'
-              ? await convertAudio(item.file, get().audio, onProgress)
-              : kind === 'video'
-                ? get().videoTarget === 'gif'
-                  // The trim comes from `video`, not from `gif` — one window for
-                  // the tab, whichever target it is pointed at.
-                  ? await convertVideoToGif(item.file, get().gif, get().video.trim, onProgress)
-                  : await convertVideo(item.file, get().video, onProgress)
-                : await convertImage(item.file, get().image, onProgress)
+          const result = await cancellable(signal, report, async (onProgress) => {
+            if (kind === 'audio') return convertAudio(item.file, get().audio, onProgress)
+            if (kind !== 'video') return convertImage(item.file, get().image, onProgress)
+            // The trim comes from `video`, not from `gif` — one window for
+            // the tab, whichever target it is pointed at.
+            if (get().videoTarget === 'gif') {
+              return convertVideoToGif(item.file, get().gif, get().video.trim, onProgress, get().videoTurn)
+            }
+            return turned(await convertVideo(item.file, get().video, onProgress), get().videoTurn)
+          })
           patch(id, { status: 'done', progress: 1, result })
         } catch (err) {
+          if (err instanceof CancelledError || signal.aborted) {
+            patch(id, { status: 'queued', progress: 0, error: null })
+            break
+          }
           patch(id, {
             status: 'failed',
             progress: 0,
@@ -584,7 +611,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
       // a batch that saved itself would be a dozen downloads nobody asked for,
       // which is what "Download all as ZIP" is for. The row's Save button stays
       // put either way, so a second copy is always one click away.
-      if (pending.length === 1) {
+      if (pending.length === 1 && !signal.aborted) {
         const only = get().items.find((i) => i.id === pending[0])
         if (only?.result) {
           saveBlob(only.result.blob, only.result.name)
@@ -600,6 +627,8 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
       set({ running: false })
     }
   },
+
+  cancel: () => run?.abort(),
 
   downloadItem: (id) => {
     const item = get().items.find((i) => i.id === id)

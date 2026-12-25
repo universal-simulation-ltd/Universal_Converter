@@ -8,6 +8,7 @@ import { useConverterStore } from '../../stores/converterStore'
 import OtherExports from './OtherExports'
 import StudioActions from './StudioActions'
 import StudioShell from './StudioShell'
+import type { Rotation } from '../../lib/rotateMp4'
 import { Collapsible, Divider, Field, FormatChip, Panel, Segmented, Select, Toggle, choiceLabel, choices, type Choice } from './PanelParts'
 import {
   DEFAULT_GIF_SETTINGS,
@@ -42,6 +43,13 @@ const QUALITIES: Choice<VideoQuality>[] = [
   { value: 'small', label: (t) => t('common.quality_smaller') },
   { value: 'balanced', label: (t) => t('common.quality_balanced') },
   { value: 'high', label: (t) => t('common.quality_best') },
+]
+
+const TURNS: Choice<Rotation>[] = [
+  { value: 0, label: (t) => t('video.turn_none') },
+  { value: 90, label: (t) => t('video.turn_right') },
+  { value: 180, label: '180°' },
+  { value: 270, label: (t) => t('video.turn_left') },
 ]
 
 const AUDIO_BITRATES: { value: number; label: string }[] = [
@@ -185,6 +193,8 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
     changed.push(t('video.audio_kbps', { n: settings.audioBitrateKbps }))
   }
   if (settings.trim.enabled) changed.push(t('common.trimmed'))
+  const turn = useConverterStore((s) => s.videoTurn)
+  if (turn) changed.push(t('video.turned', { n: turn }))
 
   return (
     // Shut on arrival, both targets (owner ask, 2026-08-31). `summary` is what
@@ -242,6 +252,8 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
         </Field>
       )}
 
+      <TurnField />
+
       <TrimToggle />
     </Collapsible>
   )
@@ -262,6 +274,8 @@ function GifAdvanced() {
   if (settings.dither) changed.push(t('common.dithered'))
   if (!settings.loop) changed.push(t('video.plays_once'))
   if (trim.enabled) changed.push(t('common.trimmed'))
+  const turn = useConverterStore((s) => s.videoTurn)
+  if (turn) changed.push(t('video.turned', { n: turn }))
 
   return (
     <Collapsible
@@ -310,8 +324,22 @@ function GifAdvanced() {
         onChange={(loop) => update({ loop })}
       />
 
+      <TurnField />
+
       <TrimToggle />
     </Collapsible>
+  )
+}
+
+function TurnField() {
+  const t = useT()
+  const turn = useConverterStore((s) => s.videoTurn)
+  const running = useConverterStore((s) => s.running)
+  const update = useConverterStore((s) => s.setVideoTurn)
+  return (
+    <Field label={t('video.turn')}>
+      <Segmented options={choices(t, TURNS)} value={turn} disabled={running} onChange={update} />
+    </Field>
   )
 }
 

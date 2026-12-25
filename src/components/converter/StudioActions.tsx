@@ -192,6 +192,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
   const items = useConverterStore((s) => s.items)
   const running = useConverterStore((s) => s.running)
   const convertAll = useConverterStore((s) => s.convertAll)
+  const cancel = useConverterStore((s) => s.cancel)
   const downloadAll = useConverterStore((s) => s.downloadAll)
   const saveItemAs = useConverterStore((s) => s.saveItemAs)
   const downloadEverything = useConverterStore((s) => s.downloadEverything)
@@ -216,9 +217,7 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
   // ⚠️ No "Convert again" branch any more (James, 2026-08-31). Once a tab is
   // finished this button is GONE rather than relabelled — see the render below
   // for why. `allDone` therefore never reaches this expression.
-  const convertLabel = running
-    ? tr('actions.converting')
-    : tr.plural('actions.convert', t.pending)
+  const convertLabel = tr.plural('actions.convert', t.pending)
 
   // Did the one file save itself already? `convertAll` downloads a single
   // result the moment it is ready, so on that path the file is on disk before
@@ -388,10 +387,10 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
                     so the rows go back to queued and this button returns
                     saying how many — which is the honest way back, and the
                     only one that reflects what changed. */}
-                {!allDone && (
+                {!allDone && !running && (
                   <button
                     type="button"
-                    disabled={running || !canConvert || t.pending === 0}
+                    disabled={!canConvert || t.pending === 0}
                     onClick={() => void convertAll(kind)}
                     className={secondary}
                   >
@@ -399,14 +398,20 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
                   </button>
                 )}
               </>
-            ) : (
+            ) : running ? null : (
               <button
                 type="button"
-                disabled={running || !canConvert || t.pending === 0}
+                disabled={!canConvert || t.pending === 0}
                 onClick={() => void convertAll(kind)}
                 className={primary}
               >
                 {convertLabel}
+              </button>
+            )}
+
+            {running && (
+              <button type="button" onClick={cancel} className={secondary}>
+                {tr('actions.cancel')}
               </button>
             )}
 

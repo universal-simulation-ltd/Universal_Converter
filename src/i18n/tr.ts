@@ -160,6 +160,7 @@ export const tr: Draft = {
     st_skipped: 'Atlandı',
   },
   actions: {
+    cancel: 'İptal',
     converting: 'Dönüştürülüyor…',
     done_of: '{done}/{total} bitti',
     converted_one: 'dosya dönüştürüldü',
@@ -230,6 +231,11 @@ export const tr: Draft = {
     size_hint: 'En boy oranını koruyarak en uzun kenarı küçültür. Asla büyütmez.',
   },
   video: {
+    turn: 'Döndür',
+    turn_none: 'Yok',
+    turn_right: '90° sağa',
+    turn_left: '90° sola',
+    turned: '{n}° döndürüldü',
     h_2160: '4K (2160p)',
     h_1080: 'Full HD (1080p)',
     h_720: 'HD (720p)',
