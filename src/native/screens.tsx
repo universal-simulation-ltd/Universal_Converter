@@ -10,6 +10,7 @@ import {
   parseArticleBody,
   phoneConfirm,
   useLanguage,
+  useRateApp,
   useResetAppDefaults,
   type AboutAppConfig,
   type Language,
@@ -157,6 +158,8 @@ function TunePage({
   const pref = themeStore((s) => s.pref)
   const setOverride = themeStore((s) => s.setOverride)
   const reset = useResetAppDefaults(onReset, themeStore)
+  // The phone's store page for this app, once it has one (SDK rateApp.ts).
+  const rate = useRateApp()
   const [done, setDone] = useState(false)
   const languageId = useId()
   const push = usePhoneNav((s) => s.push)
@@ -222,6 +225,7 @@ function TunePage({
           </label>
           <Row label={t('sdk:menu.knowledge_base')} onClick={() => push('kb')} />
           <Row label={t('sdk:menu.about_app')} onClick={() => push('about')} />
+          {rate && <Row label={rate.label} onClick={() => window.location.assign(rate.href)} />}
         </Card>
 
         <button
