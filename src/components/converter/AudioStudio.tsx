@@ -152,7 +152,7 @@ function AudioPanel() {
                 unavailable={badBitrates}
                 unavailableTitle={t('audio.bitrate_refused_tip')}
               />
-              <p className="text-[10.5px] text-slate-400">
+              <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
                 {badBitrates.includes(settings.bitrateKbps)
                   ? t('audio.bitrate_refused')
                   : t('audio.bitrate_hint')}
@@ -284,7 +284,7 @@ function TrimFields() {
           />
         </label>
       </div>
-      <p id={hintId} className={`text-[10.5px] ${startBad || endBad ? 'text-red-700 dark:text-red-400' : 'text-slate-400'}`}>
+      <p id={hintId} className={`text-[10.5px] ${startBad || endBad ? 'text-red-700 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'}`}>
         {startBad || endBad
           ? t('common.trim_bad')
           : t('audio.trim_help')}

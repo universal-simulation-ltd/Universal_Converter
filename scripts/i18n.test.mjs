@@ -12,7 +12,7 @@
 //  6. CSS upper-cases translated words only: in Turkish it turns gif into GİF.
 
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import ts from 'typescript'
@@ -29,7 +29,8 @@ import { getT, makeBasicTranslator, registerLanguages, setActiveLanguage } from 
 import { SOURCE_MESSAGES, explain } from '../src/lib/packageMessages.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
-const read = (path) => readFileSync(join(ROOT, path), 'utf8')
+// A Windows checkout has CRLF line ends; the checks below expect LF.
+const read = (path) => readFileSync(join(ROOT, path), 'utf8').replaceAll('\r\n', '\n')
 const LANGS = { de, es, fr, it, 'pt-BR': ptBR, 'pt-PT': ptPT, tr }
 
 const problems = []
@@ -121,7 +122,7 @@ check('every credit note in About has its own words in the dictionary', () => {
 
 // ── the matched messages ─────────────────────────────────────────────────────
 const files = (dir, test) =>
-  readdirSync(join(ROOT, dir), { recursive: true }).filter((f) => test(f)).map((f) => join(dir, f))
+  readdirSync(join(ROOT, dir), { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => test(f)).map((f) => `${dir}/${f}`)
 /** Source text reduced to its words: escapes undone, joined literals joined, `${…}` made a slot. */
 const words = (text) =>
   text
@@ -240,7 +241,7 @@ check('no English is left hard-coded in a component, or thrown untranslated', ()
 
   const sources = files('src', (f) => /\.tsx?$/.test(f) && !/^(i18n|knowledge)\//.test(f) && !/native\/(strings|appStrings)\.ts$/.test(f))
   for (const path of sources) {
-    for (const hit of hardCoded(relative('.', path), read(path))) {
+    for (const hit of hardCoded(path, read(path))) {
       const text = /“(.*)”$/s.exec(hit)?.[1]
       if (!INTERNAL.some((r) => r.test(hit)) && !MATCHED.has(text)) problems.push(hit)
     }

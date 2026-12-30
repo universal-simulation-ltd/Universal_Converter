@@ -6,7 +6,6 @@ import { CONTAINER } from '../../lib/layout'
 import { ALL_ACCEPT } from '../../lib/formats'
 import { KINDS, useConverterStore } from '../../stores/converterStore'
 import type { MediaKind } from '../../lib/types'
-import { AnyFileWatermark } from './DropWatermarks'
 import LandingPage from '../Landing/LandingPage'
 import ChooseFolder from './ChooseFolder'
 import SkippedNote from './SkippedNote'
@@ -95,8 +94,10 @@ export default function AllStudio() {
                 and the twinkling `idle` ring belongs to the landing page this
                 screen replaces the moment anything is queued — by the time you
                 are here the circle has something, so "alive and waiting" is no
-                longer the true sentence. */}
-            <DropRing size="100%" over={drop.over} motion="still" watermark={<AnyFileWatermark />}>
+                longer the true sentence.
+                No watermark behind a count, as in the studios' ring: the
+                three little files sat right on top of the number. */}
+            <DropRing size="100%" over={drop.over} motion="still" watermark={false}>
               <SortedCentre waiting={waiting} total={total} />
             </DropRing>
           </div>
@@ -127,10 +128,10 @@ function SortedCentre({ waiting, total }: { waiting: Record<MediaKind, number>; 
       <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
         {t.plural('all.sorted', total)}
       </span>
-      <span className="text-[11px] tabular-nums text-slate-400">
+      <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
         {t.plural('all.onto', tabs)}
       </span>
-      <span className="mt-1.5 text-[10.5px] text-slate-400">{t('all.more')}</span>
+      <span className="mt-1.5 text-[10.5px] text-slate-500 dark:text-slate-400">{t('all.more')}</span>
     </>
   )
 }

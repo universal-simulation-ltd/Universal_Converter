@@ -95,7 +95,7 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
       </p>
       <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">{tr('queue.title')}</span>
-        <span className="ml-auto font-mono text-[11px] text-slate-400">
+        <span className="ml-auto font-mono text-[11px] text-slate-500 dark:text-slate-400">
           {doneCount > 0
             ? tr('queue.converted_of', { done: tr.num(doneCount), total: tr.num(items.length) })
             : tr.plural('queue.queued', items.length, { size: formatBytes(totalBytes) })}
@@ -142,7 +142,7 @@ export default function FileQueue({ kind, targetExt }: { kind: MediaKind; target
         <AddMore kind={kind} />
       )}
 
-      <div className="grid grid-cols-[26px_minmax(0,1fr)_112px_72px_136px] gap-3 bg-slate-50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 max-sm:hidden dark:bg-slate-800/60">
+      <div className="grid grid-cols-[26px_minmax(0,1fr)_112px_72px_136px] gap-3 bg-slate-50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400 max-sm:hidden dark:bg-slate-800/60">
         <span />
         <span>{tr('queue.col_file')}</span>
         <span>{tr('queue.col_convert')}</span>
@@ -452,7 +452,7 @@ function Row({
             type="button"
             onClick={onRemove}
             aria-label={tr('queue.remove_named', { name: item.file.name })}
-            className="rounded-md px-1.5 py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-md px-1.5 py-2 pointer-coarse:px-2.5 pointer-coarse:py-3 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />

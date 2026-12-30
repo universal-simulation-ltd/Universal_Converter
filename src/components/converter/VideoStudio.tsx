@@ -211,7 +211,7 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
           disabled={running}
           onChange={(maxHeight) => update({ maxHeight })}
         />
-        <p className="text-[10.5px] text-slate-400">
+        <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
           {t('video.resolution_hint')}
         </p>
       </Field>
@@ -223,7 +223,7 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
           disabled={running || !engineReady}
           onChange={(quality) => update({ quality })}
         />
-        <p className="text-[10.5px] text-slate-400">
+        <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
           {t('video.quality_hint')}
         </p>
       </Field>
@@ -246,7 +246,7 @@ function Mp4Advanced({ engineReady }: { engineReady: boolean }) {
             disabled={running || !engineReady}
             onChange={(audioBitrateKbps) => update({ audioBitrateKbps })}
           />
-          <p className="text-[10.5px] text-slate-400">
+          <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
             {t('video.audio_bitrate_hint')}
           </p>
         </Field>
@@ -289,7 +289,7 @@ function GifAdvanced() {
           disabled={running}
           onChange={(maxEdge) => update({ maxEdge })}
         />
-        <p className="text-[10.5px] text-slate-400">
+        <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
           {t('video.size_hint')}
         </p>
       </Field>
@@ -301,7 +301,7 @@ function GifAdvanced() {
           disabled={running}
           onChange={(fps) => update({ fps })}
         />
-        <p className="text-[10.5px] text-slate-400">
+        <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
           {t('video.frame_rate_hint')}
         </p>
       </Field>
@@ -435,7 +435,7 @@ function TrimFields() {
           />
         </label>
       </div>
-      <p id={hintId} className={`text-[10.5px] ${startBad || endBad ? 'text-red-700 dark:text-red-400' : 'text-slate-400'}`}>
+      <p id={hintId} className={`text-[10.5px] ${startBad || endBad ? 'text-red-700 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'}`}>
         {startBad || endBad
           ? t('common.trim_bad')
           : t('video.trim_help')}

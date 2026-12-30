@@ -123,7 +123,7 @@ export default function LandingPage({
                   <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
                     {t('landing.kinds')}
                   </span>
-                  <span className="mt-1 text-[11px] text-slate-400">{t('drop.browse')}</span>
+                  <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400"><span className="pointer-coarse:hidden">{t('drop.browse')}</span><span className="hidden pointer-coarse:inline">{t('drop.browse_tap')}</span></span>
                 </DropRing>
               </div>
               <input {...drop.inputProps} className="hidden" />

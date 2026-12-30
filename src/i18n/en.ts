@@ -74,6 +74,7 @@ const drop = {
   any_hint: 'Pictures, audio, video and documents: each finds its own tab',
   zone_label: '{title}: click to browse', // {title} is one of the "Drop … here" lines below
   browse: 'or click to browse',
+  browse_tap: 'or tap to choose', // browse, on touch screens
   folder: 'or choose a folder',
   adds: 'Adds to the queue',
   image: 'Drop images here',
@@ -184,6 +185,8 @@ const actions = {
   more_or_convert: 'drop more, or press Convert',
   convert_one: 'Convert and save {count} file',
   convert_other: 'Convert {count} files',
+  retry_one: 'Try {count} file again', // every file left failed the first time
+  retry_other: 'Try {count} files again',
   open_dialog: 'Open save dialog…',
   save_copy: 'Save another copy',
   download_one: 'Download the converted file',

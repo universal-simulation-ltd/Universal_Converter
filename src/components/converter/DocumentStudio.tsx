@@ -206,7 +206,7 @@ function DocumentPanel() {
                       disabled={running}
                       onChange={(fontSize) => update({ pdf: { ...pdf, fontSize } })}
                     />
-                    <p className="text-[10.5px] text-slate-400">
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
                       {t('doc.text_hint')}
                     </p>
                   </Field>
@@ -234,7 +234,7 @@ function DocumentPanel() {
                       disabled={running}
                       onChange={(v) => update({ pdf: { ...pdf, pageNumbers: v === 'on' } })}
                     />
-                    <p className="text-[10.5px] text-slate-400">
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
                       {t('doc.page_numbers_hint')}
                     </p>
                   </Field>
@@ -252,7 +252,7 @@ function DocumentPanel() {
                     disabled={running}
                     onChange={(v) => update({ inferTypes: v === 'typed' })}
                   />
-                  <p className="text-[10.5px] leading-relaxed text-slate-400">
+                  <p className="text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">
                     {t.rich('doc.values_hint', {
                       n42: <code className="font-mono">42</code>,
                       n007: <code className="font-mono">007</code>,

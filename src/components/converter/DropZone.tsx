@@ -63,7 +63,7 @@ export default function DropZone({ onFiles, accept, title, formatsLine }: Props)
         <DropRing size="100%" over={drop.over} motion="idle" watermark={<ConvertWatermark />}>
           <UploadGlyph over={drop.over} />
           <span className="text-[15px] font-bold leading-tight text-slate-900 dark:text-slate-100">{title}</span>
-          <span className="mt-1 text-[11px] text-slate-400">{t('drop.browse')}</span>
+          <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400"><span className="pointer-coarse:hidden">{t('drop.browse')}</span><span className="hidden pointer-coarse:inline">{t('drop.browse_tap')}</span></span>
         </DropRing>
       </div>
 

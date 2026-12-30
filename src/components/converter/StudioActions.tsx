@@ -127,7 +127,7 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
           {tr.pct(Math.round(t.progress * 100))}
         </span>
         <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">{tr('actions.converting')}</span>
-        <span className="text-[11px] tabular-nums text-slate-400">
+        <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
           {tr('actions.done_of', { done: tr.num(t.done), total: tr.num(t.eligible) })}
         </span>
       </>
@@ -145,10 +145,27 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
             file is an ordinary outcome here — a JPEG asked for as a PNG is
             supposed to get bigger — and "−0%" would read as a failure. The two
             sizes say what happened without editorialising. */}
-        <span className="text-[11px] tabular-nums text-slate-400">
+        <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
           {formatBytes(t.bytesInDone)} → {formatBytes(t.bytesOutDone)}
         </span>
-        <span className="mt-1.5 text-[10.5px] text-slate-400 max-sm:hidden">{tr('actions.more_or_download')}</span>
+        <span className="mt-1.5 text-[10.5px] text-slate-500 dark:text-slate-400 max-sm:hidden">{tr('actions.more_or_download')}</span>
+      </>
+    )
+  }
+
+  // Some done, some not: the ring's fill is the part that is done, so the
+  // number in it counts the same thing. It used to say "2 files ready" over a
+  // half-full ring when one of the two had failed.
+  if (t.done > 0) {
+    return (
+      <>
+        <span className="text-[30px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{t.done}</span>
+        <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
+          {tr.plural('actions.converted', t.done)}
+        </span>
+        <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+          {tr('actions.done_of', { done: tr.num(t.done), total: tr.num(t.eligible) })}
+        </span>
       </>
     )
   }
@@ -159,11 +176,11 @@ function QueueCentre({ kind }: { kind: MediaKind }) {
       <span className="mt-1 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
         {tr.plural('actions.ready', t.eligible)}
       </span>
-      <span className="text-[11px] tabular-nums text-slate-400">{formatBytes(t.bytesIn)}</span>
+      <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">{formatBytes(t.bytesIn)}</span>
       {/* The tail names the thing to do next, and there is no Convert button
           under the ring when nothing on the tab can be converted. */}
       {/* Not in the smaller ring a phone gets: it doesn't fit inside it. */}
-      <span className="mt-1.5 text-[10.5px] text-slate-400 max-sm:hidden">
+      <span className="mt-1.5 text-[10.5px] text-slate-500 dark:text-slate-400 max-sm:hidden">
         {t.eligible === 0 ? tr('actions.more_to_start') : tr('actions.more_or_convert')}
       </span>
     </>
@@ -218,7 +235,10 @@ function ActionCard({ kind, canConvert }: { kind: MediaKind; canConvert: boolean
   // ⚠️ No "Convert again" branch any more (James, 2026-08-31). Once a tab is
   // finished this button is GONE rather than relabelled — see the render below
   // for why. `allDone` therefore never reaches this expression.
-  const convertLabel = tr.plural('actions.convert', t.pending)
+  //
+  // Once a run is over, what is left may be only files that failed: "Convert
+  // and save 1 file" under a finished result reads as if it had not been tried.
+  const convertLabel = tr.plural(t.failed > 0 && t.failed === t.pending ? 'actions.retry' : 'actions.convert', t.pending)
 
   // Did the one file save itself already? `convertAll` downloads a single
   // result the moment it is ready, so on that path the file is on disk before

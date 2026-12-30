@@ -176,7 +176,7 @@ function ImagePanel() {
                 disabled={running}
                 onChange={(quality) => update({ quality })}
               />
-              <p className="text-[10.5px] text-slate-400">
+              <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
                 {settings.format === 'gif'
                   ? t('image.quality_gif')
                   : t('image.quality_hint')}
@@ -197,7 +197,7 @@ function ImagePanel() {
                 onChange={(dither) => update({ dither })}
               />
               {animated && (
-                <p className="text-[10.5px] text-slate-400">
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
                   {t('image.smooth_animated')}
                 </p>
               )}
@@ -211,7 +211,7 @@ function ImagePanel() {
               disabled={running}
               onChange={(maxEdge) => update({ maxEdge })}
             />
-            <p className="text-[10.5px] text-slate-400">
+            <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
               {t('image.size_hint')}
             </p>
           </Field>

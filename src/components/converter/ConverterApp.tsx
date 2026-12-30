@@ -76,6 +76,7 @@ export default function ConverterApp() {
         </div>
       </div>
 
+      {!PHONE && <h1 className="sr-only">Universal Converter</h1>}
       <div role="tabpanel" id={panelId(tab)} aria-labelledby={tabId(tab)}>
         {tab === 'all' && <AllStudio />}
         {tab === 'audio' && <AudioStudio />}
@@ -159,7 +160,7 @@ function TopTab({
         <span>{label}</span>
         {/* Phones and tablets get the bare label — below `lg` even the short
             hints do not fit five abreast. */}
-        <span className="hidden text-[11px] font-medium text-slate-400 lg:block">{hint}</span>
+        <span className="hidden text-[11px] font-medium text-slate-600 dark:text-slate-400 lg:block">{hint}</span>
       </span>
     </button>
   )

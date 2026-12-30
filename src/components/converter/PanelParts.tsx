@@ -27,7 +27,7 @@ export function Panel({ children }: { children: ReactNode }) {
     <div className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
       <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">{t('panel.title')}</span>
-        <span className="ml-auto font-mono text-[11px] text-slate-400">{t('panel.applies')}</span>
+        <span className="ml-auto font-mono text-[11px] text-slate-500 dark:text-slate-400">{t('panel.applies')}</span>
       </div>
       <div className="flex flex-col gap-4 p-4">{children}</div>
     </div>
@@ -83,7 +83,7 @@ export function Collapsible({
       >
         <span className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">{label}</span>
         {!open && summary && (
-          <span className="min-w-0 flex-1 truncate text-[10.5px] text-slate-400">{summary}</span>
+          <span className="min-w-0 flex-1 truncate text-[10.5px] text-slate-500 dark:text-slate-400">{summary}</span>
         )}
         <svg
           viewBox="0 0 12 12"
@@ -215,7 +215,7 @@ export function Toggle({
     >
       <span>
         <span className="block text-[12px] font-semibold text-slate-900 dark:text-slate-100">{label}</span>
-        <span className="block text-[10.5px] text-slate-400">{hint}</span>
+        <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">{hint}</span>
       </span>
       <span
         className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
