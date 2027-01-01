@@ -9,7 +9,10 @@ import App from './App'
 import { I18nRoot } from './i18n'
 import { PHONE } from './native/shell'
 import { useConverterStore } from './stores/converterStore'
+import { installAndroidBack } from './native/androidBack'
 import './index.css'
+
+installAndroidBack()
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
 
