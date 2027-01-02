@@ -1,5 +1,18 @@
 apply plugin: 'com.android.application'
 
+import groovy.json.JsonSlurper
+
+// The app version lives in one place, package.json. scripts/sync-ios-version.mjs
+// puts the same numbers in the iPhone project (npm run cap:sync runs it).
+//
+// versionCode must go up with every upload, and Google Play never takes the
+// same code twice, even for a deleted draft: major*10000 + minor*100 + patch.
+def pkg = new JsonSlurper().parseText(file('../../package.json').text)
+// Store versions are two-part: 1.0.0 is shown as 1.0.
+def (vMajor, vMinor, vPatch) = (pkg.version.tokenize('.').collect { it.toInteger() } + [0, 0])[0..2]
+def appVersionName = vPatch == 0 ? "${vMajor}.${vMinor}".toString() : pkg.version
+def appVersionCode = vMajor * 10000 + vMinor * 100 + vPatch
+
 android {
     namespace = "uk.co.unisim.converter"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +20,8 @@ android {
         applicationId "uk.co.unisim.converter"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
