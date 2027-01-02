@@ -1,11 +1,11 @@
-import { DefaultViewSelect, UniversalAppsNavBar, UpdateNotice } from '@unisim/sdk'
+import { DefaultViewSelect, UniversalAppsNavBar, UpdateNotice, useLeaveWarning } from '@unisim/sdk'
 import { useT } from './i18n'
 import AppMenu from './components/Header/AppMenu'
 import ProductLogo from './components/Header/ProductLogo'
 import ConverterApp from './components/converter/ConverterApp'
 import { REPO_URL, aboutIn } from './lib/aboutApp'
 import { CONTAINER } from './lib/layout'
-import { useConverterStore } from './stores/converterStore'
+import { hasUnsaved, useConverterStore } from './stores/converterStore'
 import { useThemeStore } from './stores/themeStore'
 import { useSystemBarsStyle } from './lib/systemBars'
 import { KNOWLEDGE_BASE } from './knowledge'
@@ -19,6 +19,9 @@ export default function App() {
   // The native status bar (its strip on Android, and the glyphs) follows it.
   useSystemBarsStyle(theme)
   const running = useConverterStore((s) => s.running)
+  // Asked about before the tab closes, and before switching between a personal
+  // and a work account, which reloads the page.
+  useLeaveWarning(useConverterStore(hasUnsaved))
   const t = useT()
   const resetSettings = useConverterStore((s) => s.resetSettings)
 

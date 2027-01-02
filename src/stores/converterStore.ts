@@ -304,7 +304,7 @@ function rearmed(state: ConverterState, kind: MediaKind): QueueItem[] {
   if (state.running) return state.items
   return state.items.map((i) =>
     i.kind === kind && i.status === 'done'
-      ? { ...i, status: 'queued' as const, progress: 0, result: null, notes: [], savedAutomatically: false }
+      ? { ...i, status: 'queued' as const, progress: 0, result: null, notes: [], saved: false, savedAutomatically: false }
       : i,
   )
 }
@@ -565,7 +565,7 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
         if (signal.aborted) break
         const item = get().items.find((i) => i.id === id)
         if (!item) continue // removed mid-run
-        patch(id, { status: 'converting', progress: 0, error: null, notes: [] })
+        patch(id, { status: 'converting', progress: 0, error: null, notes: [], saved: false })
         try {
           const report = (fraction: number) => patch(id, { progress: fraction })
           if (kind === 'document') {
@@ -632,7 +632,9 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
 
   downloadItem: (id) => {
     const item = get().items.find((i) => i.id === id)
-    if (item?.result) saveBlob(item.result.blob, item.result.name)
+    if (!item?.result) return
+    saveBlob(item.result.blob, item.result.name)
+    markSaved([item])
   },
 
   /**
@@ -646,7 +648,9 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
    */
   saveItemAs: (id) => {
     const item = get().items.find((i) => i.id === id)
-    if (item?.result) void saveBlobAs(item.result.blob, item.result.name)
+    if (!item?.result) return
+    void saveBlobAs(item.result.blob, item.result.name)
+    markSaved([item])
   },
 
   downloadAll: async (kind) => {
@@ -656,12 +660,16 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
     // the button says "Download the converted file" when that is what it does.
     // A single-entry archive is a second step between somebody and the thing
     // they converted, for no gain.
-    if (done.length === 1) return saveBlob(done[0].result!.blob, done[0].result!.name)
+    if (done.length === 1) {
+      saveBlob(done[0].result!.blob, done[0].result!.name)
+      return markSaved(done)
+    }
     const rows = finished(done)
     const folder: Record<MediaKind, string> = {
       image: 'images', audio: 'audio', video: 'video', document: 'files',
     }
     saveBlob(await createZip(archiveEntries(rows)), archiveName(rows, `converted-${folder[kind]}`))
+    markSaved(done)
   },
 
   downloadEverything: async () => {
@@ -669,11 +677,28 @@ export const useConverterStore = create<ConverterState>((set, get) => ({
     // documents — the order the tabs read in.
     const done = KINDS.flatMap((kind) => get().items.filter((i) => i.kind === kind && i.result))
     if (done.length === 0) return
-    if (done.length === 1) return saveBlob(done[0].result!.blob, done[0].result!.name)
+    if (done.length === 1) {
+      saveBlob(done[0].result!.blob, done[0].result!.name)
+      return markSaved(done)
+    }
     const rows = finished(done)
     saveBlob(await createZip(archiveEntries(rows)), archiveName(rows, 'converted'))
+    markSaved(done)
   },
 }))
+
+/** These results have been downloaded (a row converted again since keeps its own state). */
+function markSaved(rows: QueueItem[]): void {
+  const results = new Set(rows.map((r) => r.result))
+  useConverterStore.setState((s) => ({
+    items: s.items.map((i) => (i.result && results.has(i.result) ? { ...i, saved: true } : i)),
+  }))
+}
+
+/** Leaving now would lose something: a run in progress, or a converted file nobody has. */
+export function hasUnsaved(s: Pick<ConverterState, 'items' | 'running'>): boolean {
+  return s.running || s.items.some((i) => i.result && !i.saved && !i.savedAutomatically)
+}
 
 /** One tab's queue, added up — the numbers the circle and the action card read. */
 export interface KindTotals {

@@ -135,6 +135,8 @@ export interface QueueItem {
   /** User-facing reason this row failed or was skipped. */
   error: string | null
   result: ConvertedFile | null
+  /** The result has been downloaded by hand (`savedAutomatically` is the other way). */
+  saved?: boolean
   /**
    * Did this row's file save itself, without anybody pressing a save button?
    *
